@@ -1,13 +1,8 @@
 import Link from "next/link";
+import { MAIN_NAV } from "@/lib/nav";
 import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
 import { CartButton } from "./cart/CartButton";
-
-const NAV = [
-  { href: "/shop", label: "Shop" },
-  { href: "/characters", label: "Characters" },
-  { href: "/lookbook", label: "Lookbook" },
-  { href: "/about", label: "About" },
-];
 
 export function SiteHeader() {
   return (
@@ -17,17 +12,15 @@ export function SiteHeader() {
           <Logo />
         </Link>
         <nav aria-label="Main" className="hidden gap-6 font-display font-semibold md:flex">
-          {NAV.map((n) => (
+          {MAIN_NAV.map((n) => (
             <Link key={n.href} href={n.href} className="hover:text-teal-700">
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/shop" className="btn-dark px-4 py-2 text-sm md:hidden">
-            Shop
-          </Link>
+        <div className="flex items-center gap-1">
           <CartButton />
+          <MobileMenu />
         </div>
       </div>
     </header>

@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/site";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
 
 // Bold, rounded type: Fredoka for headings and buttons, Nunito for text.
 const display = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <CartProvider>
+          <AnnouncementBar />
           <SiteHeader />
           <main id="main" className="flex-1">
             {children}

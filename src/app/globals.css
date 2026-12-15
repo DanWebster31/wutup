@@ -75,3 +75,13 @@
 .rich :where(strong, b) {
   color: theme("colors.ink.DEFAULT");
 }
+
+/* HelloBand: the row of speech bubbles scrolls sideways (not with Reduce motion). */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

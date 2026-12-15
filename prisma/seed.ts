@@ -32,7 +32,8 @@ async function main() {
     await db.character.upsert({
       where: { slug: c.slug },
       update: {},
-      create: { ...c, collection: c.slug, sortOrder: i },
+      // Placeholder art (public/demo/characters) until Dan's illustrations are uploaded in Admin → Characters.
+      create: { ...c, image: `/demo/characters/${c.slug}.svg`, collection: c.slug, sortOrder: i },
     });
   }
   console.log(`Seeded site content and ${CHARACTERS.length} characters.`);
