@@ -11,3 +11,13 @@ export const SITE_URL = (
 export const BRAND_NAME = "WutUp?";
 export const TAGLINE = "Cheeky streetwear & stickers.";
 export const CONTACT_EMAIL = "hello@wutupco.com";
+
+/**
+ * Where buyers get help with an order: Fourthwall handles order support, through the contact page
+ * of the Fourthwall shop (same domain as checkout). Null until FOURTHWALL_CHECKOUT_DOMAIN is set.
+ * Server-side only (reads a non-public env var).
+ */
+export function orderHelpUrl() {
+  const domain = process.env.FOURTHWALL_CHECKOUT_DOMAIN?.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  return domain ? `https://${domain}/contact` : null;
+}

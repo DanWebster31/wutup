@@ -68,9 +68,30 @@
   list-style: decimal;
   padding-left: 1.25em;
 }
-.rich :where(a) {
+/* Text links are underlined; add class "plain" to a styled link (cards, buttons) to opt out. */
+.rich :where(a:not(.plain)) {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.rich :where(h2) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: theme("colors.ink.DEFAULT");
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+.rich :where(h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: theme("colors.ink.DEFAULT");
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.rich :where(li + li) {
+  margin-top: 0.35em;
 }
 .rich :where(strong, b) {
   color: theme("colors.ink.DEFAULT");

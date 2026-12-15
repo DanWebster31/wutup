@@ -54,7 +54,7 @@ Admin (`/admin`, tabs): Overview · Homepage (hero, announcement, featured drop)
 10. ✅ **Lookbook** — admin upload (multiple), captions, "Shop this look" product, arrow reorder (⤒/↑/↓); `/lookbook` masonry grid.
 11. ✅ **Email signups** — footer form, admin list, CSV export.
 12. ✅ **Admins tab** — add (setup link) / remove, owner only.
-13. **Static pages** — About, Contact, Shipping & Returns, Privacy.
+13. ✅ **Static pages** — About, Contact, Shipping & Returns, Privacy.
 14. **SEO + OG** — metadata, sitemap, robots, JSON-LD, OG images.
 15. **Brand pass** — real logo/colors from `public/brand`, speech-bubble "WutUp?" treatment, favicon/app icons, mobile checks at 375px.
 
@@ -70,5 +70,5 @@ Admin (`/admin`, tabs): Overview · Homepage (hero, announcement, featured drop)
 
 ## Open questions
 
-- Shipping & Returns and Privacy wording: I'll draft from Fourthwall's standard policies; worth a read before launch.
+- Drafted (step 13), Dan to review before launch: About and Contact wording; Shipping & Returns (from Fourthwall's default buyer terms on help.fourthwall.com and its terms of service, checked Dec 2026); Privacy (from what the code stores — not legal advice).
 - Should the footer signup also go to Fourthwall's own email list (it has one)? For now it's only in Postgres.
