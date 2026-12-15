@@ -9,6 +9,7 @@ const TABS = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/homepage", label: "Homepage" },
   { href: "/admin/characters", label: "Characters" },
+  { href: "/admin/lookbook", label: "Lookbook" },
 ];
 
 // Pages for signed-out admins: no tabs there.
