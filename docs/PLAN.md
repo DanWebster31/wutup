@@ -46,7 +46,7 @@ Admin (`/admin`, tabs): Overview · Homepage (hero, announcement, featured drop)
 2. ✅ **Fourthwall client** — typed client, mock data, currency formatting, cache tags; `/shop` listing all products.
 3. **Collections + product page** — `/shop/[collection]`, `/products/[slug]` with gallery and size picker.
 4. ✅ **Cart + checkout** — cart cookie, server actions, cart drawer and `/cart`, redirect to Fourthwall checkout.
-5. **Webhook + ISR** — `/api/webhooks/fourthwall` with signature check; tests for the HMAC.
+5. ✅ **Webhook + ISR** — `/api/webhooks/fourthwall` with signature check; tests for the HMAC.
 6. **Admin login** — NextAuth, `/admin/login`, guard, rate limiting, forgot/set password links.
 7. **Admin: homepage + announcement + featured drop** — `SiteContent` form, collection picker from Fourthwall, image upload.
 8. **Home page** — announcement bar, hero, featured drop, characters, lookbook teaser.

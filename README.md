@@ -40,7 +40,7 @@ DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5433/postgres?sslmode=dis
 
 Run it while `npm run dev:local` is running, then log in at `/admin`.
 
-`npm run dev:local:reset` wipes the local database and starts fresh.
+`npm run dev:local:reset` wipes the local database and starts fresh. `npm test` runs the tests.
 
 ## Going to production
 

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "test": "tsx --test $(find src -name '*.test.ts')",
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset --force",
     "db:migrate": "prisma migrate dev",

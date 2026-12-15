@@ -8,6 +8,7 @@
 import "server-only";
 import type { Collection, Paged, Product } from "./fourthwall-types";
 import * as mock from "./fourthwall-mock";
+import { TAGS } from "./cache-tags";
 
 const API = "https://storefront-api.fourthwall.com/v1";
 export const REVALIDATE_SECONDS = 3600;
@@ -18,13 +19,7 @@ export const currency = () => process.env.FOURTHWALL_CURRENCY?.trim() || "USD";
 /** True when there's no storefront token, so the shop shows demo products. */
 export const usingDemoProducts = () => !token();
 
-// Cache tags (refreshed by the webhook).
-export const TAGS = {
-  products: "fw:products",
-  collections: "fw:collections",
-  product: (slug: string) => `fw:product:${slug}`,
-  collection: (slug: string) => `fw:collection:${slug}`,
-};
+export { TAGS };
 
 /** The slug of Fourthwall's built-in collection holding every public product. */
 export const ALL = "all";

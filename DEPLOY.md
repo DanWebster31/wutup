@@ -9,6 +9,7 @@ The site runs on **Vercel**, with **Neon** (Postgres) for site content and **Ver
 3. **Fourthwall** — in the Fourthwall dashboard, *Settings → For Developers*:
    - copy the **Storefront token** (starts with `ptkn_`);
    - add a **webhook** to `https://wutupco.com/api/webhooks/fourthwall` for *Product created*, *Product updated* and *Collection updated*, and copy its **secret**;
+   - after the first deploy, use the webhook's **Send test** button: the Vercel function log should show `[webhook] … refreshed fw:products` (a 401 means the secret doesn't match);
    - connect a checkout domain such as `checkout.wutupco.com` (or use the shop's Fourthwall domain).
 4. **Environment variables** — *Settings → Environment Variables*, for Production and Preview:
 
