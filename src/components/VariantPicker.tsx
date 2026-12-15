@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
+import { useCart } from "./cart/CartProvider";
 import { formatMoney, inStock, priceRange, type Product, type Variant } from "@/lib/fourthwall-types";
 
 const LOW_STOCK = 5;
@@ -21,7 +22,7 @@ function options(variants: Variant[]) {
 /**
  * Color swatches + size buttons (or one button per variant when Fourthwall gives neither),
  * the selected price, stock note and the Add to bag button. Sold-out choices stay visible but
- * crossed out. The chosen variant goes in the form as `variantId` (the cart wires it up).
+ * crossed out. Add to bag puts the chosen variant in the cart and opens the drawer.
  */
 export function VariantPicker({ product }: { product: Product }) {
   const { variants } = product;
@@ -44,9 +45,19 @@ export function VariantPicker({ product }: { product: Product }) {
   const compareAt = selected?.compareAtPrice && selected.compareAtPrice.value > selected.unitPrice.value ? selected.compareAtPrice : null;
   const needs = byNameOnly ? "an option" : sizes.length && !size ? "a size" : colors.length && !color ? "a color" : null;
   const left = selected && selected.stock.type === "LIMITED" ? selected.stock.inStock : null;
+  const canAdd = !soldOut && !!selected && inStock(selected);
+
+  const { add } = useCart();
+  const [adding, startAdding] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!canAdd || !selected || adding) return;
+    startAdding(async () => setError(await add(selected.id)));
+  }
 
   return (
-    <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+    <form className="space-y-6" onSubmit={onSubmit}>
       {price && (
         <p className="text-2xl font-semibold">
           {!selected && range?.varies && <span className="text-base font-normal text-ink-soft">From </span>}
@@ -133,16 +144,20 @@ export function VariantPicker({ product }: { product: Product }) {
         </fieldset>
       )}
 
-      <input type="hidden" name="variantId" value={selected && inStock(selected) ? selected.id : ""} />
-
       <div>
         <button
           type="submit"
-          disabled={soldOut || !selected || !inStock(selected)}
+          disabled={!canAdd}
+          aria-disabled={adding}
           className="btn-primary w-full py-4 text-lg"
         >
-          {soldOut ? "Sold out" : selected && !inStock(selected) ? "That one's sold out" : needs ? `Pick ${needs}` : "Add to bag"}
+          {adding ? "Adding…" : soldOut ? "Sold out" : selected && !inStock(selected) ? "That one's sold out" : needs ? `Pick ${needs}` : "Add to bag"}
         </button>
+        {error && (
+          <p role="alert" className="mt-2 rounded-2xl bg-pop-300/40 px-4 py-2 text-center text-sm">
+            {error}
+          </p>
+        )}
         {left !== null && left > 0 && left <= LOW_STOCK && (
           <p role="status" className="mt-2 text-center text-sm font-semibold text-teal-700">
             Only {left} left

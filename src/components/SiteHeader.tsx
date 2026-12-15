@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { CartButton } from "./cart/CartButton";
 
 const NAV = [
   { href: "/shop", label: "Shop" },
@@ -22,10 +23,12 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        {/* Cart button arrives with the cart (step 4). */}
-        <Link href="/shop" className="btn-dark px-4 py-2 text-sm md:hidden">
-          Shop
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link href="/shop" className="btn-dark px-4 py-2 text-sm md:hidden">
+            Shop
+          </Link>
+          <CartButton />
+        </div>
       </div>
     </header>
   );

@@ -39,19 +39,37 @@ export class FourthwallError extends Error {
   }
 }
 
-async function get<T>(path: string, params: Record<string, string | number>, tags: string[]): Promise<T | null> {
+function apiUrl(path: string, params: Record<string, string | number> = {}) {
   const url = new URL(`${API}${path}`);
   url.searchParams.set("storefront_token", token());
   url.searchParams.set("currency", currency());
   for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
+  return url;
+}
 
-  const res = await fetch(url, { next: { revalidate: REVALIDATE_SECONDS, tags }, headers: { accept: "application/json" } });
+async function failure(res: Response, path: string) {
+  const body = (await res.json().catch(() => null)) as { code?: string } | null;
+  // Never log the URL: it carries the token.
+  return new FourthwallError(`Fourthwall ${path} failed (${res.status}${body?.code ? ` ${body.code}` : ""})`, res.status, body?.code);
+}
+
+/** Uncached call for carts (src/lib/cart.ts). Returns null on 404; throws FourthwallError otherwise. */
+export async function storefrontRequest<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T | null> {
+  const res = await fetch(apiUrl(path), {
+    method,
+    cache: "no-store",
+    headers: { accept: "application/json", ...(body ? { "content-type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
   if (res.status === 404) return null;
-  if (!res.ok) {
-    const body = (await res.json().catch(() => null)) as { code?: string } | null;
-    // Never log the URL: it carries the token.
-    throw new FourthwallError(`Fourthwall ${path} failed (${res.status}${body?.code ? ` ${body.code}` : ""})`, res.status, body?.code);
-  }
+  if (!res.ok) throw await failure(res, path);
+  return (await res.json()) as T;
+}
+
+async function get<T>(path: string, params: Record<string, string | number>, tags: string[]): Promise<T | null> {
+  const res = await fetch(apiUrl(path, params), { next: { revalidate: REVALIDATE_SECONDS, tags }, headers: { accept: "application/json" } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw await failure(res, path);
   return (await res.json()) as T;
 }
 
