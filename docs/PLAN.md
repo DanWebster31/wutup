@@ -52,7 +52,7 @@ Admin (`/admin`, tabs): Overview · Homepage (hero, announcement, featured drop)
 8. ✅ **Home page** — announcement bar, hero, featured drop, characters, lookbook teaser.
 9. ✅ **Characters** — admin CRUD + reorder; `/characters`, `/characters/[slug]`.
 10. ✅ **Lookbook** — admin upload (multiple), captions, "Shop this look" product, arrow reorder (⤒/↑/↓); `/lookbook` masonry grid.
-11. **Email signups** — footer form, admin list, CSV export.
+11. ✅ **Email signups** — footer form, admin list, CSV export.
 12. **Admins tab** — add (setup link) / remove, owner only.
 13. **Static pages** — About, Contact, Shipping & Returns, Privacy.
 14. **SEO + OG** — metadata, sitemap, robots, JSON-LD, OG images.

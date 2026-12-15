@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { Logo } from "./Logo";
+import { SignupForm } from "./SignupForm";
 
 const LINKS = [
   { href: "/shop", label: "Shop" },
@@ -18,10 +19,9 @@ export function SiteFooter() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-2">
         <div>
           <Logo className="text-3xl" />
-          {/* Email signup form arrives in step 11. */}
-          <p className="mt-3 max-w-sm text-white/80">New drops, sticker restocks and the occasional dumb joke.</p>
+          <SignupForm />
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-3 text-white/90 sm:grid-cols-3">
+        <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-6 gap-y-3 text-white/90 sm:grid-cols-3">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="hover:text-teal-300">
               {l.label}
