@@ -5,6 +5,8 @@ import { plainText } from "@/lib/text";
 import { ProductGallery } from "@/components/ProductGallery";
 import { VariantPicker } from "@/components/VariantPicker";
 import { DemoProductsNote } from "@/components/DemoProductsNote";
+import { JsonLd } from "@/components/JsonLd";
+import { productLd } from "@/lib/structured-data";
 
 export const revalidate = 3600;
 
@@ -19,17 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct(params.slug);
   if (!product) return {};
   const description = plainText(product.description) || `${product.name} from WutUp?.`;
-  // Link previews can't show SVG (the demo pictures), only real photos.
-  const photo = product.images.find((i) => !i.url.endsWith(".svg"));
   return {
     title: product.name,
     description,
     alternates: { canonical: `/products/${product.slug}` },
-    openGraph: {
-      title: `${product.name} · WutUp?`,
-      description,
-      images: photo ? [{ url: photo.url, width: photo.width, height: photo.height, alt: product.name }] : undefined,
-    },
+    // The preview image is opengraph-image.tsx next to this page (name, price and photo).
+    openGraph: { title: `${product.name} · WutUp?`, description, type: "website" },
   };
 }
 
@@ -41,6 +38,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="container-page py-6 sm:py-10">
+      <JsonLd data={productLd(product)} />
       <DemoProductsNote />
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-12">
         <ProductGallery images={product.images} name={product.name} />

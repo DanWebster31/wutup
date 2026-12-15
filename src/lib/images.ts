@@ -30,7 +30,8 @@ export type PreparedPhoto = { file: File; width: number; height: number };
 
 /**
  * Resizes and re-encodes a photo. Photos become JPEG (on white). With `transparent`, art keeps its
- * see-through background (WebP, or PNG where the browser can't make WebP). Animated GIFs pass through.
+ * see-through background as PNG (not WebP: link-preview images can only draw PNG/JPEG, and the site's
+ * image optimizer still serves browsers WebP/AVIF). Animated GIFs pass through.
  */
 export async function preparePhoto(file: File, opts: { maxSize?: number; quality?: number; transparent?: boolean } = {}): Promise<PreparedPhoto> {
   const { maxSize = 2048, quality = 0.85, transparent = false } = opts;
@@ -60,11 +61,9 @@ export async function preparePhoto(file: File, opts: { maxSize?: number; quality
   if ("close" in image && typeof image.close === "function") image.close();
 
   const toBlob = (type: string) => new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
-  let blob = transparent ? await toBlob("image/webp") : await toBlob("image/jpeg");
-  // Browsers that can't encode WebP hand back a PNG instead — fine.
-  if (transparent && blob && blob.type !== "image/webp") blob = blob.type === "image/png" ? blob : await toBlob("image/png");
+  const blob = await toBlob(transparent ? "image/png" : "image/jpeg");
   if (!blob) throw new Error(`We couldn't process "${file.name}".`);
-  const ext = blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg";
+  const ext = blob.type === "image/png" ? "png" : "jpg";
   const name = file.name.replace(/\.[^.]+$/, "") || "photo";
   return { file: new File([blob], `${name}.${ext}`, { type: blob.type, lastModified: Date.now() }), width, height };
 }

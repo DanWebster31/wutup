@@ -34,6 +34,13 @@ The site runs on **Vercel**, with **Neon** (Postgres) for site content and **Ver
 
 *Settings → Domains*: add `wutupco.com` and `www.wutupco.com`, then create the DNS records Vercel shows at your domain registrar. Add `wutup.co` (and `www.wutup.co`) too and set them to **redirect** to `wutupco.com`. Then set `NEXTAUTH_URL` and redeploy.
 
+## Search engines and link previews
+
+- Set `NEXTAUTH_URL` to `https://wutupco.com` once the domain works: the sitemap, canonical links, structured data and link-preview images all use it.
+- Preview deployments tell search engines to stay away (`robots.txt` disallows everything unless `VERCEL_ENV` is `production`).
+- In [Google Search Console](https://search.google.com/search-console), add `wutupco.com` and submit `https://wutupco.com/sitemap.xml`. Its URL Inspection and the [Rich Results Test](https://search.google.com/test/rich-results) show whether product prices and stock are picked up.
+- To see a link preview: paste a page's link into a message to yourself. Apps keep old previews for a while.
+
 ## Local development
 
 The quickest way: `npm run dev:local` — runs a local Postgres (PGlite) with data in `.pglite/`, applies migrations, loads demo content the first time, and starts the site at http://localhost:3000. No accounts needed; without `FOURTHWALL_STOREFRONT_TOKEN` the shop shows demo products.

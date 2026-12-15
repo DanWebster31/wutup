@@ -8,11 +8,24 @@ import { SpeechBubble } from "@/components/SpeechBubble";
 // Rebuilt hourly, and right away when Admin → Lookbook changes.
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Lookbook",
-  description: "WutUp? out in the wild: tees, hoodies and stickers on people who say hi first.",
-  alternates: { canonical: "/lookbook" },
-};
+const DESCRIPTION = "WutUp? out in the wild: tees, hoodies and stickers on people who say hi first.";
+
+/** The first lookbook photo is the link preview (the brand card until there is one). */
+export async function generateMetadata(): Promise<Metadata> {
+  const first = await db.lookbookPhoto.findFirst({ orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] });
+  return {
+    title: "Lookbook",
+    description: DESCRIPTION,
+    alternates: { canonical: "/lookbook" },
+    ...(first && {
+      openGraph: {
+        title: "Lookbook · WutUp?",
+        description: DESCRIPTION,
+        images: [{ url: first.image, width: first.width ?? undefined, height: first.height ?? undefined, alt: first.caption || "WutUp? lookbook" }],
+      },
+    }),
+  };
+}
 
 export default async function LookbookPage() {
   const photos = await db.lookbookPhoto.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] });
