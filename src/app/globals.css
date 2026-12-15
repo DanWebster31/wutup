@@ -55,3 +55,23 @@
     font-size: max(16px, 1em) !important;
   }
 }
+
+/* HTML written in Fourthwall's dashboard (product descriptions, details). */
+.rich :where(p, ul, ol) + :where(p, ul, ol) {
+  margin-top: 0.75em;
+}
+.rich :where(ul) {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.rich :where(ol) {
+  list-style: decimal;
+  padding-left: 1.25em;
+}
+.rich :where(a) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rich :where(strong, b) {
+  color: theme("colors.ink.DEFAULT");
+}
