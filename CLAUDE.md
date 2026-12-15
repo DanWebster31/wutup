@@ -1,0 +1,48 @@
+# WutUp?
+
+Website for **WutUp?**, a cheeky unisex streetwear and sticker brand. Owner: Dan Webster. Domain: wutupco.com (wutup.co redirects to it). GitHub: `DanWebster31/wutup` (private). Sister project and the pattern for everything here: `../help-never-hurts`.
+
+The build plan, decisions and remaining steps: `docs/PLAN.md` — tick steps off there as they land.
+
+## Run it
+
+```bash
+npm install
+npm run dev:local                              # http://localhost:3000 — local PGlite Postgres in .pglite/, seeds demo content on first run
+npm run dev:local:reset                        # wipe the local database and start fresh
+npm run dev                                    # alternative: Neon dev-branch DATABASE_URL in .env (run migrate deploy + db:seed first)
+npm run db:migrate -- --name what-changed      # after editing schema.prisma; commit the migration
+# Never pass --shadow-database-url pointing at the local PGlite DB: Prisma wipes the shadow database.
+# To write a migration by hand: prisma migrate diff --from-url <local url> --to-schema-datamodel prisma/schema.prisma --script
+npm run typecheck && npm run lint
+```
+
+Hosting: Vercel (auto-deploys `main`) + Neon Postgres + Vercel Blob — see `DEPLOY.md`. Local dev uses PGlite or a Neon **dev branch**, never production. Homebrew Postgres can't be installed on this Mac.
+
+Local Node is 19.7, which is why this is **Next.js 14**, not 15. Node 19 has no global `File` — don't use `instanceof File` on the server. Deploy on Node 20+ (`.nvmrc`).
+
+## Stack & layout
+
+Next.js 14 App Router + server actions · TypeScript · Tailwind · Prisma + Postgres (Neon) · NextAuth v4 (JWT, credentials only) · Vercel Blob · Fourthwall Storefront API.
+
+- **Fourthwall owns products, prices, collections, carts, checkout and orders.** Don't copy them into Postgres or rebuild any of it. The Storefront API is called only from the server; `FOURTHWALL_STOREFRONT_TOKEN` must never be `NEXT_PUBLIC_` or reach the browser. Without a token the site uses demo products.
+- Postgres holds only the site's own content: `SiteContent` (one row, id `"site"`: hero, announcement bar, featured collection — read with `getContent()` in `src/lib/content.ts`, which falls back to `DEFAULT_CONTENT`), `Character`, `LookbookPhoto`, `Subscriber`, plus admin accounts (`User`, `PasswordToken`, `LoginAttempt`) and `SignupAttempt`.
+- Admin access: `User.role` = `"owner"` (Dan) or `"admin"`; `isAdmin` / `isOwner` in `src/lib/auth.ts`. Only admins have accounts — no public sign-up. `currentUser()` returns null for anyone who isn't an admin. Owner setup: `npm run admin:owner -- <username> <email>` (`scripts/set-owner.ts`, copied from Help Never Hurts: hidden prompt, min 12 chars, bcrypt 12, one owner). Never put admin passwords in code, `.env`, chat or commits.
+- Login rate limiting: `src/lib/rateLimit.ts` (same as Help Never Hurts — 5 wrong per name / 20 per IP in 15 minutes, hashes only, in Postgres because serverless instances share no memory).
+- Uploads: `src/lib/storage.ts` (Vercel Blob when `BLOB_READ_WRITE_TOKEN`/`BLOB_STORE_ID` is set, else `public/uploads`). The Blob store must be **Public**. `@vercel/blob` needs Node 20+, so it's imported lazily.
+- `src/lib/site.ts` — `SITE_URL` (NEXTAUTH_URL → Vercel production URL → localhost), `BRAND_NAME`, `CONTACT_EMAIL`.
+
+## Brand
+
+- The name is always **WutUp?** — with the question mark — in anything people read (titles, alt text, emails, metadata). `wutup` in code, URLs and the DB.
+- Main logo: the teal waving, winking hand with "WutUp?". Illustrations (dog, octopus, mugs, beers, phone, bird) "say" WutUp? in a hand-lettered speech bubble. Dan adds logo and art files to `public/brand`; `src/components/Logo.tsx` is a placeholder until then.
+- Playful but clean: bold rounded type (Fredoka headings/buttons, Nunito text), lots of white space, streetwear-lookbook feel, mobile-first.
+- Colors in `tailwind.config.ts`. The teal is a **placeholder** until the logo's exact hex is known. Check WCAG AA contrast before adding colors (4.5:1 normal text, 3:1 large text and icons); `teal-700` is the button color with white text.
+- Bump `BRAND_VERSION` in `src/lib/brand.ts` whenever the logo, icon or share image changes.
+- Phones: text boxes are 16px+ under 768px (`globals.css`) so iOS doesn't zoom; `body { overflow-x: clip }`. Don't block pinch-zoom.
+
+## Working agreements
+
+- Small commits Dan can review; one step of `docs/PLAN.md` at a time.
+- Verify UI changes in the browser (desktop and 375px mobile) before calling them done.
+- Commits are authored as Dan Webster.

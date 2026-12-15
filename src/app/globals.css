@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 17px;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+    /* Never let the page slide sideways on phones (clip, not hidden, so sticky headers work). */
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-teal-700 ring-offset-2;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display font-semibold transition
+      disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-teal-700 text-white hover:bg-teal-800;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-white hover:bg-black;
+  }
+  .btn-secondary {
+    @apply btn border-2 border-ink bg-white text-ink hover:bg-ink hover:text-white;
+  }
+  .input {
+    @apply w-full rounded-2xl border-2 border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink-faint
+      focus:border-teal-700 focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Phones: iOS zooms in when a text box under 16px is tapped, and stays zoomed. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}

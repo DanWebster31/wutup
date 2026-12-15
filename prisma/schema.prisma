@@ -1,0 +1,122 @@
+// WutUp? — data model (Postgres, hosted on Neon)
+//
+// Only the site's own content lives here. Products, prices, collections, carts and orders
+// stay in Fourthwall and are read through its Storefront API (src/lib/fourthwall.ts).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Pooled connection for the app; direct connection for migrations.
+  // Vercel's Neon integration sets both. Locally, `npm run dev:local` points both at PGlite.
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+// Only admins have accounts — there are no public sign-ups.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  handle       String   @unique // the login name (lowercase)
+  passwordHash String?
+  role         String   @default("admin") // "owner" | "admin"
+  createdAt    DateTime @default(now())
+
+  passwordTokens PasswordToken[]
+}
+
+// Single-use links to set a password: "setup" for a new admin, "reset" for Forgot password.
+// Only a SHA-256 of the token is stored.
+model PasswordToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  purpose   String // "setup" | "reset"
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// Failed admin log-ins, for rate limiting (only hashes of the typed name and IP; kept a day).
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  loginHash String
+  ipHash    String
+  createdAt DateTime @default(now())
+
+  @@index([loginHash, createdAt])
+  @@index([ipHash, createdAt])
+  @@index([createdAt])
+}
+
+// Editable site content: one row, id "site" (src/lib/content.ts falls back to defaults).
+model SiteContent {
+  id String @id @default("site")
+
+  announcementOn   Boolean @default(false)
+  announcementText String  @default("")
+  announcementLink String?
+
+  heroImage      String?
+  heroHeadline   String  @default("WutUp?")
+  heroSubhead    String  @default("")
+  heroButtonText String  @default("Shop the drop")
+  heroButtonLink String  @default("/shop")
+
+  featuredCollection String? // Fourthwall collection slug
+  featuredHeading    String?
+
+  updatedAt DateTime @updatedAt
+}
+
+model Character {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  image       String?
+  description String   @default("")
+  collection  String? // Fourthwall collection slug with this character's products
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model LookbookPhoto {
+  id          String   @id @default(cuid())
+  image       String
+  width       Int?
+  height      Int?
+  caption     String   @default("")
+  productSlug String? // optional "Shop this look" link
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([sortOrder])
+}
+
+// Footer email signups.
+model Subscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  source         String? // page they signed up on
+  createdAt      DateTime  @default(now())
+  unsubscribedAt DateTime?
+}
+
+// Email signups per IP, for rate limiting (only a SHA-256 of the IP; kept a day).
+model SignupAttempt {
+  id        String   @id @default(cuid())
+  ipHash    String
+  createdAt DateTime @default(now())
+
+  @@index([ipHash, createdAt])
+}
