@@ -50,7 +50,7 @@ Admin (`/admin`, tabs): Overview · Homepage (hero, announcement, featured drop)
 6. ✅ **Admin login** — NextAuth, `/admin/login`, guard, rate limiting, forgot/set password links.
 7. ✅ **Admin: homepage + announcement + featured drop** — `SiteContent` form, collection picker from Fourthwall, image upload.
 8. ✅ **Home page** — announcement bar, hero, featured drop, characters, lookbook teaser.
-9. **Characters** — admin CRUD + reorder; `/characters`, `/characters/[slug]`.
+9. ✅ **Characters** — admin CRUD + reorder; `/characters`, `/characters/[slug]`.
 10. **Lookbook** — admin upload (multiple), captions, drag/arrow reorder; `/lookbook` masonry grid.
 11. **Email signups** — footer form, admin list, CSV export.
 12. **Admins tab** — add (setup link) / remove, owner only.

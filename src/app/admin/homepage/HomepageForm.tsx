@@ -6,6 +6,7 @@ import type { Collection } from "@/lib/fourthwall-types";
 import { useFormAction } from "@/components/useFormAction";
 import { ImageField, type ImageFieldHandle } from "@/components/admin/ImageField";
 import { Toggle } from "@/components/admin/Toggle";
+import { Field, SaveBar } from "@/components/admin/Field";
 import { saveHomepage } from "./actions";
 
 type Content = Omit<SiteContent, "updatedAt">;
@@ -19,16 +20,6 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Field({ label, hint, ...input }: { label: string; hint?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
-  const id = `f-${input.name}`;
-  return (
-    <div>
-      <label htmlFor={id} className="label">{label}</label>
-      <input id={id} className="input" aria-describedby={hint ? `${id}-hint` : undefined} {...input} />
-      {hint && <p id={`${id}-hint`} className="mt-1 text-sm text-ink-soft">{hint}</p>}
-    </div>
-  );
-}
 
 export function HomepageForm({ content, collections }: { content: Content; collections: Collection[] }) {
   const image = useRef<ImageFieldHandle>(null);
@@ -70,12 +61,7 @@ export function HomepageForm({ content, collections }: { content: Content; colle
         <Field name="featuredHeading" label="Heading (optional)" defaultValue={content.featuredHeading ?? ""} maxLength={80} placeholder="Uses the collection's name if empty" />
       </Section>
 
-      <div className="sticky bottom-0 -mx-4 flex items-center gap-4 border-t border-ink/10 bg-white/95 px-4 py-4 backdrop-blur">
-        <button aria-disabled={pending} className="btn-dark">{pending ? "Saving…" : "Save homepage"}</button>
-        <p aria-live="polite" className="text-sm">
-          {state?.error ? <span role="alert" className="rounded-2xl bg-pop-300/40 px-3 py-1.5">{state.error}</span> : state?.ok ? state.message : ""}
-        </p>
-      </div>
+      <SaveBar pending={pending} label="Save homepage" state={state} />
     </form>
   );
 }

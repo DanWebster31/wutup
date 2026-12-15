@@ -8,6 +8,7 @@ import { signOut } from "next-auth/react";
 const TABS = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/homepage", label: "Homepage" },
+  { href: "/admin/characters", label: "Characters" },
 ];
 
 // Pages for signed-out admins: no tabs there.

@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { SpeechBubble } from "./SpeechBubble";
 
 type Props = { name: string; slug: string; image: string | null; index?: number };
 
 // Soft backgrounds the cards cycle through (ink text and art sit on them).
 const TINTS = ["bg-teal-50", "bg-pop-300/40", "bg-paper", "bg-teal-100"];
 
+// No extra speech bubble here: the art itself says WutUp? (brand rule).
 export function CharacterCard({ name, slug, image, index = 0 }: Props) {
   return (
     <Link href={`/characters/${slug}`} className="group block">
@@ -25,7 +25,6 @@ export function CharacterCard({ name, slug, image, index = 0 }: Props) {
             {name.replace(/^the\s+/i, "")[0]}
           </span>
         )}
-        <SpeechBubble className="absolute left-4 top-4 text-sm opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100" />
       </div>
       <h3 className="mt-3 font-display text-xl font-semibold group-hover:text-teal-700">{name}</h3>
     </Link>
