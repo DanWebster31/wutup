@@ -18,7 +18,7 @@ export function SiteFooter() {
     <footer className="mt-24 bg-ink text-white">
       <div className="container-page grid gap-10 py-14 md:grid-cols-2">
         <div>
-          <Logo className="text-3xl" />
+          <Logo variant="stacked" className="h-24" />
           <SignupForm />
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 content-start gap-x-6 gap-y-3 text-white/90 sm:grid-cols-3">

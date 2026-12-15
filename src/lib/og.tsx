@@ -9,8 +9,13 @@ export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_TYPE = "image/png";
 
 const INK = "#1a1a1a";
-const TEAL = "#0f766e";
 const PAPER = "#fafaf7";
+
+/** A file in public/brand as an SVG data URL (the logo on every card). */
+async function brandFile(name: string) {
+  const svg = await readFile(path.join(process.cwd(), "public/brand", name));
+  return `data:image/svg+xml;base64,${svg.toString("base64")}`;
+}
 
 /**
  * A picture as a data URL for next/og: our own /public files are read from disk, others fetched.
@@ -79,17 +84,18 @@ function Bubble({ size = 44 }: { size?: number }) {
   );
 }
 
-/** The brand card: big title, a line under it, the "WutUp?" bubble, and optionally a picture on the right. */
-export async function brandCard({ title, subtitle, image, tint = "#ccfbf1" }: { title: string; subtitle?: string; image?: string | null; tint?: string }) {
+export { brandFile };
+
+/** The brand card: logo, big title, a line under it, the "WutUp?" bubble, and optionally a picture on the right. */
+export async function brandCard({ title, subtitle, image, tint = "#ebf8fc", logo = true }: { title: string; subtitle?: string; image?: string | null; tint?: string; logo?: boolean }) {
   const long = title.length > 26;
-  const font = await fredoka(`WutUp?${title}${subtitle ?? ""}`);
+  const [font, logoWide] = await Promise.all([fredoka(`WutUp?${title}${subtitle ?? ""}`), brandFile("logo-horizontal.svg")]);
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", background: PAPER, padding: 56, fontFamily: font ? "Fredoka" : undefined }}>
         <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "space-between", paddingRight: image ? 40 : 0 }}>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 800, color: INK }}>
-            WutUp<span style={{ color: TEAL }}>?</span>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {logo ? <img src={logoWide} alt="WutUp?" width={253} height={64} /> : <div style={{ display: "flex" }} />}
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: long ? 72 : 104, fontWeight: 800, lineHeight: 1, letterSpacing: -2, color: INK }}>{title}</div>
             {subtitle && <div style={{ display: "flex", marginTop: 24, fontSize: 34, color: "#4a4a4a" }}>{subtitle}</div>}

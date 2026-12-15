@@ -40,7 +40,7 @@ export function MobileMenu() {
         createPortal(
         <div ref={panel} role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-50 flex flex-col bg-white md:hidden">
           <div className="container-page flex h-16 items-center justify-between">
-            <Logo />
+            <Logo className="h-9" />
             <button type="button" data-autofocus onClick={close} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full text-2xl hover:bg-paper">
               ✕
             </button>

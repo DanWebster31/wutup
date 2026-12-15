@@ -18,7 +18,7 @@ Written Dec 15 2026, before any code. Each numbered step below is one small comm
 | Email signups | Stored in Postgres (`Subscriber`: email, source page, created, unsubscribed). Admin list + CSV export. Honeypot + 5-per-IP-an-hour limit like HNH's sign-up guard. No emails are sent from the site yet; unsubscribe link only once we start sending. | Asked for; keeps the list portable to any email tool. |
 | Uploads | Same `src/lib/storage.ts` (Vercel Blob in production, `public/uploads` locally), photos resized on the device before upload (`preparePhoto`, like HNH). | Same as HNH. |
 | Fonts | **Fredoka** (bold, rounded) for headings and buttons; **Nunito** (rounded) for text. Both from `next/font/google`. | "Bold rounded type". Easy to swap. |
-| Colors | Teal from the logo is the brand color. Until the logo files are in `public/brand`, a placeholder teal `#14b8a6`-ish is used; I'll take the exact hex from `logo.svg` and contrast-check it (white text on teal buttons usually needs a darker shade). Ink `#1a1a1a` on white, lots of white space. | WCAG AA like HNH. |
+| Colors | The logo's blue-teal `#0087ac` is the brand color (`teal-500`); buttons use the darker `#006682` so white text passes contrast. Ink `#1a1a1a` on white, lots of white space. | WCAG AA like HNH. |
 | Name | Always **WutUp?** with the question mark in anything people read. Code/DB use `wutup`. | Brand rule. |
 
 ## Data model (Postgres)
@@ -56,7 +56,7 @@ Admin (`/admin`, tabs): Overview · Homepage (hero, announcement, featured drop)
 12. ✅ **Admins tab** — add (setup link) / remove, owner only.
 13. ✅ **Static pages** — About, Contact, Shipping & Returns, Privacy.
 14. ✅ **SEO + OG** — metadata, sitemap, robots, JSON-LD, OG images.
-15. **Brand pass** — real logo/colors from `public/brand`, speech-bubble "WutUp?" treatment, favicon/app icons, mobile checks at 375px.
+15. ✅ **Brand pass** — real logo and icon in `public/brand`, palette from the logo's `#0087ac`, favicon/app icon, logo in header/footer/hero/admin/preview images, mobile checks at 375px. Still waiting on art: the hand-lettered "WutUp?" bubble and the character illustrations.
 
 ## Things Dan needs to do (no code)
 
@@ -64,7 +64,7 @@ Admin (`/admin`, tabs): Overview · Homepage (hero, announcement, featured drop)
 - Fourthwall: connect a checkout domain (e.g. `checkout.wutupco.com`) or tell me the shop's Fourthwall domain → `FOURTHWALL_CHECKOUT_DOMAIN`.
 - Fourthwall: add a webhook to `https://wutupco.com/api/webhooks/fourthwall` for Product created / Product updated / Collection updated → copy its secret to `FOURTHWALL_WEBHOOK_SECRET`.
 - Create the Fourthwall collections the site points at (e.g. one per character, plus a "drop" collection).
-- Drop logo and art files into `public/brand` (SVG preferred for the logo; PNG/SVG for the characters).
+- ✅ Logo and icon are in `public/brand`. Still to send: the hand-lettered "WutUp?" speech bubble (SVG) for `SpeechBubble`, and the character art (PNG with a transparent background, uploaded in Admin → Characters).
 - Vercel project + Neon + Blob, same as Help Never Hurts (DEPLOY.md).
 - Domains: `wutupco.com` + `www`, and `wutup.co` set to redirect.
 

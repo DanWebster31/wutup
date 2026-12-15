@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { isExternal } from "@/lib/links";
-import { SpeechBubble } from "../SpeechBubble";
+import { Logo } from "../Logo";
 
 type Props = { image: string | null; headline: string; subhead: string; buttonText: string; buttonLink: string };
 
@@ -36,12 +36,17 @@ export function Hero({ image, headline, subhead, buttonText, buttonLink }: Props
     );
   }
   return (
-    <section className="container-page flex min-h-[70svh] flex-col justify-center py-16">
-      <SpeechBubble className="mb-8 self-start text-2xl">👋</SpeechBubble>
-      <h1 className="max-w-4xl text-6xl leading-[0.95] sm:text-8xl lg:text-9xl">{headline}</h1>
-      {subhead && <p className="mt-5 max-w-xl text-xl text-ink-soft">{subhead}</p>}
-      <div className="mt-8">
-        <Button text={buttonText} href={buttonLink} />
+    <section className="container-page grid min-h-[70svh] items-center gap-8 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-12 md:py-16">
+      {/* The main logo, big. Decorative: the headline below is the page's heading. */}
+      <div className="flex justify-center md:order-2 md:justify-end">
+        <Logo variant="stacked" decorative className="h-40 sm:h-56 md:h-auto md:w-full md:max-w-md" />
+      </div>
+      <div>
+        <h1 className="max-w-3xl text-6xl leading-[0.95] sm:text-7xl lg:text-8xl">{headline}</h1>
+        {subhead && <p className="mt-5 max-w-xl text-xl text-ink-soft">{subhead}</p>}
+        <div className="mt-8">
+          <Button text={buttonText} href={buttonLink} />
+        </div>
       </div>
     </section>
   );

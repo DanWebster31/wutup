@@ -40,10 +40,10 @@ export function emailLayout(opts: { heading: string; body: string; button: { lab
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">
     <table role="presentation" width="100%" style="max-width:480px;background:#ffffff;border-radius:24px;padding:32px">
       <tr><td>
-        <a href="${SITE_URL}" style="text-decoration:none;font-size:26px;font-weight:bold;color:#1a1a1a">WutUp<span style="color:#0f766e">?</span></a>
+        <a href="${SITE_URL}" style="text-decoration:none;font-size:26px;font-weight:bold;color:#1a1a1a">WutUp<span style="color:#006682">?</span></a>
         <h1 style="font-size:22px;margin:24px 0 8px">${escapeHtml(opts.heading)}</h1>
         <p style="font-size:16px;line-height:1.5;margin:0 0 24px">${escapeHtml(opts.body)}</p>
-        <a href="${escapeHtml(opts.button.url)}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:999px">${escapeHtml(opts.button.label)}</a>
+        <a href="${escapeHtml(opts.button.url)}" style="display:inline-block;background:#006682;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:999px">${escapeHtml(opts.button.label)}</a>
         <p style="font-size:13px;color:#6b6b6b;line-height:1.5;margin:24px 0 0">${escapeHtml(opts.footer)}</p>
       </td></tr>
     </table>

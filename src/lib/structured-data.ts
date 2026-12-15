@@ -2,6 +2,7 @@
 import type { Product } from "./fourthwall-types";
 import { inStock } from "./fourthwall-types";
 import { BRAND_NAME, CONTACT_EMAIL, SITE_URL } from "./site";
+import { ICON_URL } from "./brand";
 import { plainText } from "./text";
 
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -15,7 +16,7 @@ export function organizationLd() {
       name: BRAND_NAME,
       url: SITE_URL,
       email: CONTACT_EMAIL,
-      // logo: added with the real brand files (step 15).
+      logo: `${SITE_URL}${ICON_URL}`,
     },
     { "@context": "https://schema.org", "@type": "WebSite", name: BRAND_NAME, url: SITE_URL, publisher: { "@id": ORG_ID } },
   ];
