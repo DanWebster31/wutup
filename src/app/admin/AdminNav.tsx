@@ -5,7 +5,10 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 
 // Tabs are added as each admin section is built (docs/PLAN.md steps 7–12).
-const TABS = [{ href: "/admin", label: "Overview" }];
+const TABS = [
+  { href: "/admin", label: "Overview" },
+  { href: "/admin/homepage", label: "Homepage" },
+];
 
 // Pages for signed-out admins: no tabs there.
 const AUTH_PAGES = ["/admin/login", "/admin/forgot-password", "/admin/set-password"];

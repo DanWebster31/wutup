@@ -1,0 +1,72 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { db } from "@/lib/db";
+import { getCollection } from "@/lib/fourthwall";
+import type { FormState } from "@/lib/formState";
+import { cleanLink } from "@/lib/links";
+import { deleteStoredFiles, savePhoto } from "@/lib/storage";
+import { isUpload } from "@/lib/upload";
+import { requireAdmin } from "../guard";
+
+const text = (formData: FormData, name: string, max: number) => String(formData.get(name) ?? "").trim().slice(0, max);
+
+/** Admin → Homepage: hero, announcement bar and featured drop (the one SiteContent row). */
+export async function saveHomepage(_: FormState, formData: FormData): Promise<FormState> {
+  await requireAdmin();
+  const current = await db.siteContent.findUnique({ where: { id: "site" } });
+
+  const announcementOn = formData.get("announcementOn") === "on";
+  const announcementText = text(formData, "announcementText", 140);
+  const announcementLinkRaw = text(formData, "announcementLink", 300);
+  const announcementLink = announcementLinkRaw ? cleanLink(announcementLinkRaw) : null;
+  if (announcementOn && !announcementText) return { error: "Write the announcement, or switch the bar off." };
+  if (announcementLinkRaw && !announcementLink) return { error: "The announcement link should be a page here (like /shop) or a full https:// address." };
+
+  const heroHeadline = text(formData, "heroHeadline", 80);
+  const heroSubhead = text(formData, "heroSubhead", 200);
+  const heroButtonText = text(formData, "heroButtonText", 40);
+  const heroButtonLinkRaw = text(formData, "heroButtonLink", 300);
+  const heroButtonLink = cleanLink(heroButtonLinkRaw || "/shop");
+  if (!heroHeadline) return { error: "The hero needs a headline." };
+  if (!heroButtonText) return { error: "The hero button needs some words." };
+  if (!heroButtonLink) return { error: "The hero button link should be a page here (like /shop) or a full https:// address." };
+
+  const featuredCollection = text(formData, "featuredCollection", 100) || null;
+  const featuredHeading = text(formData, "featuredHeading", 80) || null;
+  if (featuredCollection && !(await getCollection(featuredCollection).catch(() => null))) {
+    return { error: "That collection isn't in Fourthwall any more. Pick another." };
+  }
+
+  // Hero image: a new upload replaces the old one; "remove" clears it.
+  let heroImage = current?.heroImage ?? null;
+  const upload = formData.get("heroImage");
+  if (isUpload(upload)) {
+    try {
+      heroImage = await savePhoto(upload);
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : "The photo didn't upload." };
+    }
+  } else if (formData.get("removeHeroImage") === "on") {
+    heroImage = null;
+  }
+
+  const data = {
+    announcementOn,
+    announcementText,
+    announcementLink,
+    heroImage,
+    heroHeadline,
+    heroSubhead,
+    heroButtonText,
+    heroButtonLink,
+    featuredCollection,
+    featuredHeading,
+  };
+  await db.siteContent.upsert({ where: { id: "site" }, update: data, create: { id: "site", ...data } });
+  if (current?.heroImage && current.heroImage !== heroImage) await deleteStoredFiles([current.heroImage]);
+
+  // The announcement bar is on every page, so refresh them all.
+  revalidatePath("/", "layout");
+  return { ok: true, message: "Saved ✓" };
+}
