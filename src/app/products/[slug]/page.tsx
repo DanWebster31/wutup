@@ -4,6 +4,8 @@ import { getAllProducts, getProduct } from "@/lib/fourthwall";
 import { plainText } from "@/lib/text";
 import { ProductGallery } from "@/components/ProductGallery";
 import { VariantPicker } from "@/components/VariantPicker";
+import { ProductColorProvider } from "@/components/ProductColor";
+import { initialColor, photosByColor } from "@/lib/fourthwall-types";
 import { DemoProductsNote } from "@/components/DemoProductsNote";
 import { JsonLd } from "@/components/JsonLd";
 import { productLd } from "@/lib/structured-data";
@@ -40,43 +42,45 @@ export default async function ProductPage({ params }: Props) {
     <div className="container-page py-6 sm:py-10">
       <JsonLd data={productLd(product)} />
       <DemoProductsNote />
-      <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-12">
-        <ProductGallery images={product.images} name={product.name} />
+      <ProductColorProvider initial={initialColor(product)}>
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-12">
+          <ProductGallery images={product.images} byColor={photosByColor(product)} name={product.name} />
 
-        <div className="md:sticky md:top-24 md:self-start">
-          <h1 className="text-4xl sm:text-5xl">{product.name}</h1>
-          <div className="mt-4">
-            <VariantPicker product={product} />
-          </div>
-
-          {sizeGuide && (
-            <p className="mt-4 text-sm">
-              <a href={sizeGuide} target="_blank" rel="noopener" className="font-semibold underline underline-offset-4 hover:text-teal-700">
-                Size guide
-              </a>
-            </p>
-          )}
-
-          {/* Descriptions are written by WutUp? in Fourthwall's dashboard (HTML). */}
-          {product.description && (
-            <div className="rich mt-8 text-ink-soft" dangerouslySetInnerHTML={{ __html: product.description }} />
-          )}
-
-          {details.length > 0 && (
-            <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
-              {details.map((d) => (
-                <details key={d.type} className="group py-4">
-                  <summary className="flex cursor-pointer list-none items-center justify-between font-display font-semibold">
-                    {d.title}
-                    <span aria-hidden className="text-xl transition group-open:rotate-45">+</span>
-                  </summary>
-                  <div className="rich mt-3 text-ink-soft" dangerouslySetInnerHTML={{ __html: d.bodyHtml }} />
-                </details>
-              ))}
+          <div className="md:sticky md:top-24 md:self-start">
+            <h1 className="text-4xl sm:text-5xl">{product.name}</h1>
+            <div className="mt-4">
+              <VariantPicker product={product} />
             </div>
-          )}
+
+            {sizeGuide && (
+              <p className="mt-4 text-sm">
+                <a href={sizeGuide} target="_blank" rel="noopener" className="font-semibold underline underline-offset-4 hover:text-teal-700">
+                  Size guide
+                </a>
+              </p>
+            )}
+
+            {/* Descriptions are written by WutUp? in Fourthwall's dashboard (HTML). */}
+            {product.description && (
+              <div className="rich mt-8 text-ink-soft" dangerouslySetInnerHTML={{ __html: product.description }} />
+            )}
+
+            {details.length > 0 && (
+              <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+                {details.map((d) => (
+                  <details key={d.type} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between font-display font-semibold">
+                      {d.title}
+                      <span aria-hidden className="text-xl transition group-open:rotate-45">+</span>
+                    </summary>
+                    <div className="rich mt-3 text-ink-soft" dangerouslySetInnerHTML={{ __html: d.bodyHtml }} />
+                  </details>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      </ProductColorProvider>
     </div>
   );
 }

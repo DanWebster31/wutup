@@ -89,3 +89,18 @@ export function productColors(product: Product) {
   }
   return [...seen.values()];
 }
+
+/** The colour a product page starts on: the first in-stock variant's. */
+export function initialColor(product: Product) {
+  return (product.variants.find(inStock) ?? product.variants[0])?.attributes.color?.name;
+}
+
+/** Each colour's own photos (from its first variant that has any), for the gallery to switch to. */
+export function photosByColor(product: Product): Record<string, FwImage[]> {
+  const out: Record<string, FwImage[]> = {};
+  for (const v of product.variants) {
+    const c = v.attributes.color?.name;
+    if (c && !out[c] && v.images.length) out[c] = v.images;
+  }
+  return out;
+}

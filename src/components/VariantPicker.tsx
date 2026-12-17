@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useCart } from "./cart/CartProvider";
+import { useProductColor } from "./ProductColor";
 import { formatMoney, inStock, priceRange, type Product, type Variant } from "@/lib/fourthwall-types";
 
 const LOW_STOCK = 5;
@@ -29,8 +30,8 @@ export function VariantPicker({ product }: { product: Product }) {
   const { colors, sizes } = useMemo(() => options(variants), [variants]);
   const byNameOnly = !colors.length && !sizes.length && variants.length > 1;
 
-  const firstAvailable = variants.find(inStock) ?? variants[0];
-  const [color, setColor] = useState<string | undefined>(firstAvailable?.attributes.color?.name);
+  // Shared with the gallery, which shows the chosen colour's photos.
+  const { color, setColor } = useProductColor();
   // Sizes start unpicked (so nobody buys the wrong one by accident) unless there's only one.
   const [size, setSize] = useState<string | undefined>(sizes.length === 1 ? sizes[0]!.name : undefined);
   const [variantId, setVariantId] = useState<string | undefined>(variants.length === 1 ? variants[0]!.id : undefined);

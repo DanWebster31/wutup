@@ -1,15 +1,23 @@
+"use client";
+
 import Image from "next/image";
+import { useProductColor } from "./ProductColor";
 import type { FwImage } from "@/lib/fourthwall-types";
 
 /**
  * Phones: one photo at a time, swipe sideways (CSS scroll-snap, no JS).
  * Desktop: photos stacked down the left while the details stay in view on the right.
+ * Shows the chosen colour's own photos when Fourthwall has them, else the product's.
  */
-export function ProductGallery({ images, name }: { images: FwImage[]; name: string }) {
+export function ProductGallery({ images: all, byColor, name }: { images: FwImage[]; byColor: Record<string, FwImage[]>; name: string }) {
+  const { color } = useProductColor();
+  const images = (color && byColor[color]) || all;
   if (!images.length) return <div className="aspect-square bg-tile" />;
   return (
     <div>
+      {/* Keyed by colour so phones start again at the first photo after a colour change. */}
       <ul
+        key={color}
         aria-label={`${name} photos`}
         className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 md:grid md:grid-cols-2 md:overflow-visible [&::-webkit-scrollbar]:hidden"
       >
@@ -22,7 +30,7 @@ export function ProductGallery({ images, name }: { images: FwImage[]; name: stri
           >
             <Image
               src={img.url}
-              alt={i === 0 ? name : `${name}, photo ${i + 1}`}
+              alt={`${name}${color && byColor[color] ? `, ${color}` : ""}${i ? `, photo ${i + 1}` : ""}`}
               fill
               priority={i === 0}
               sizes="(min-width: 768px) 55vw, 88vw"

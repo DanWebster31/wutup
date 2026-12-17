@@ -10,15 +10,19 @@ const img = (file: string): FwImage => ({ id: file, url: `/demo/${file}.svg`, wi
 
 const APPAREL_SIZES = ["S", "M", "L", "XL", "2XL"];
 
-function sized(slug: string, price: number, opts: { soldOut?: string[]; color?: string; upcharge?: Record<string, number> } = {}): Variant[] {
+function sized(
+  slug: string,
+  price: number,
+  opts: { soldOut?: string[]; color?: string; swatch?: string; images?: FwImage[]; upcharge?: Record<string, number> } = {},
+): Variant[] {
   return APPAREL_SIZES.map((size) => ({
     id: `${slug}-${size}`.toLowerCase(),
     name: opts.color ? `${opts.color} / ${size}` : size,
     sku: `${slug}-${size}`.toUpperCase(),
     unitPrice: USD(price + (opts.upcharge?.[size] ?? 0)),
-    attributes: { description: size, size: { name: size }, color: opts.color ? { name: opts.color, swatch: "#ffffff" } : null },
+    attributes: { description: size, size: { name: size }, color: opts.color ? { name: opts.color, swatch: opts.swatch ?? "#ffffff" } : null },
     stock: opts.soldOut?.includes(size) ? SOLD_OUT : UNLIMITED,
-    images: [],
+    images: opts.images ?? [],
   }));
 }
 
@@ -51,7 +55,11 @@ export const products: Product[] = [
     name: "OG Wave Tee",
     description: "The hand. The wink. The question. Heavyweight cotton, printed front.",
     images: [img("hand-tee-white"), img("hand-tee-black")],
-    variants: sized("og-wave-tee", 28, { soldOut: ["S"], upcharge: { "2XL": 3 } }),
+    // Two colours, each with its own photo (the page switches photos with the colour).
+    variants: [
+      ...sized("og-wave-tee-white", 28, { color: "White", swatch: "#ffffff", images: [img("hand-tee-white")], soldOut: ["S"], upcharge: { "2XL": 3 } }),
+      ...sized("og-wave-tee-black", 28, { color: "Black", swatch: "#1a1a1a", images: [img("hand-tee-black")], upcharge: { "2XL": 3 } }),
+    ],
   }),
   product({
     slug: "og-wave-hoodie",
