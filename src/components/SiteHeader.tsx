@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { MAIN_NAV } from "@/lib/nav";
-import { LOGO_HEADER_URL } from "@/lib/brand";
+import { HeaderLogo } from "./HeaderLogo";
 import { MobileMenu } from "./MobileMenu";
 import { CartButton } from "./cart/CartButton";
 
 /**
  * Like the Fourthwall shop: links on the left, the bag on the right, and the logo on a white oval in the
- * middle, hanging below the bar over the top of the page (the homepage photo).
+ * middle (hanging over the photo on the homepage: see HeaderLogo).
  */
 export function SiteHeader() {
   return (
@@ -22,10 +22,7 @@ export function SiteHeader() {
             ))}
           </nav>
         </div>
-        <Link href="/" aria-label="WutUp? home" className="absolute left-1/2 top-1 -translate-x-1/2 rounded-[50%]">
-          {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG; next/image adds nothing here */}
-          <img src={LOGO_HEADER_URL} alt="" width={261} height={184} className="h-28 w-auto sm:h-40" />
-        </Link>
+        <HeaderLogo />
         <div className="flex justify-end">
           <CartButton />
         </div>
