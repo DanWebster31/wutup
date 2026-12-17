@@ -49,7 +49,7 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-display text-sm font-semibold transition
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-display text-sm font-semibold transition
       disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {

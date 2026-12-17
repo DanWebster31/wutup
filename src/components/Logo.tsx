@@ -12,8 +12,8 @@ export function Logo({ variant = "wide", className = "h-9", decorative = false }
     <img
       src={wide ? LOGO_WIDE_URL : LOGO_URL}
       alt={decorative ? "" : "WutUp?"}
-      width={wide ? 672 : 510}
-      height={wide ? 170 : 383}
+      width={wide ? 672 : 1854}
+      height={wide ? 170 : 1352}
       className={`w-auto ${className}`}
     />
   );
