@@ -2,7 +2,6 @@ import { DEFAULT_HERO_IMAGE, getContent } from "@/lib/content";
 import { Hero } from "@/components/home/Hero";
 import { FeaturedDrop } from "@/components/home/FeaturedDrop";
 import { CharacterStrip } from "@/components/home/CharacterStrip";
-import { HelloBand } from "@/components/home/HelloBand";
 import { LookbookTeaser } from "@/components/home/LookbookTeaser";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd } from "@/lib/structured-data";
@@ -25,7 +24,6 @@ export default async function HomePage() {
         buttonLink={content.heroButtonLink}
       />
       <FeaturedDrop slug={content.featuredCollection} heading={content.featuredHeading} />
-      <HelloBand />
       <CharacterStrip />
       <LookbookTeaser />
     </>
