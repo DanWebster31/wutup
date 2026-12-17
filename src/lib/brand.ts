@@ -6,7 +6,7 @@ const BRAND_VERSION = 4;
 /** Dan's corporate logo: the waving, winking hand above "WutUp?" with the offset teal shadow (1853.66 × 1351.61). */
 export const LOGO_URL = `/brand/logo.svg?v=${BRAND_VERSION}`;
 /** Header lockup: the hand beside "WutUp?", built from logo.svg's own paths (672.22 × 170). */
-/** The corporate "WutUp?" lettering alone (2119.96 × 713.93): the homepage headline. */
+/** The corporate "WutUp?" lettering alone (2119.96 × 713.93). Not used at the moment. */
 export const WORDMARK_URL = `/brand/wordmark.svg?v=${BRAND_VERSION}`;
 /** The corporate logo small, on a white oval (261.24 × 184.12): hangs from the header over the page. */
 export const LOGO_HEADER_URL = `/brand/logo-header.svg?v=${BRAND_VERSION}`;
