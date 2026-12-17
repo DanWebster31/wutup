@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="container-page py-8 sm:py-12">
+    <div className="admin container-page py-8 sm:py-12">
       <AdminNav />
       <div className="mt-8">{children}</div>
     </div>

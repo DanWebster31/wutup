@@ -16,6 +16,29 @@
   h2 {
     @apply font-headline font-normal tracking-normal;
   }
+  /*
+   * Like the logo: white letters with a thick #0087ac outline. The stroke is drawn first and the
+   * white on top (paint-order), so only its outer half shows and the letters keep their shape.
+   * Admin pages keep plain dark headings; so does Windows' high-contrast mode.
+   */
+  h1,
+  h2 {
+    color: #fff;
+    -webkit-text-stroke: 0.22em theme("colors.teal.500");
+    letter-spacing: 0.02em;
+    paint-order: stroke fill;
+  }
+  .admin h1,
+  .admin h2 {
+    color: theme("colors.ink.DEFAULT");
+    -webkit-text-stroke: 0;
+  }
+  @media (forced-colors: active) {
+    h1,
+    h2 {
+      -webkit-text-stroke: 0;
+    }
+  }
   h3 {
     @apply font-display font-semibold tracking-tight;
   }
@@ -81,7 +104,6 @@
   font-weight: 400;
   font-size: 1.6rem;
   line-height: 1.15;
-  color: theme("colors.ink.DEFAULT");
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
 }
