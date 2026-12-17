@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree, Plus_Jakarta_Sans, Titan_One } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -8,8 +8,10 @@ import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 
-// The Fourthwall shop's type, so the two sites look like one: Plus Jakarta Sans for headings and
-// buttons, Figtree for text.
+// Titan One for page titles and section headings: a free lookalike of the logo's lettering (Adobe's
+// Sausage). The Fourthwall shop's type for the rest, so the two sites still feel like one: Plus
+// Jakarta Sans for buttons, labels and small headings, Figtree for text.
+const headline = Titan_One({ subsets: ["latin"], weight: "400", variable: "--font-headline" });
 const display = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display" });
 const body = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body" });
 
@@ -28,7 +30,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${headline.variable} ${display.variable} ${body.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 btn-dark">
           Skip to content

@@ -11,8 +11,11 @@
     /* Never let the page slide sideways on phones (clip, not hidden, so sticky headers work). */
     overflow-x: clip;
   }
+  /* Titan One has one weight: never bold it (the browser would fake it). */
   h1,
-  h2,
+  h2 {
+    @apply font-headline font-normal tracking-normal;
+  }
   h3 {
     @apply font-display font-semibold tracking-tight;
   }
@@ -74,8 +77,8 @@
   text-underline-offset: 4px;
 }
 .rich :where(h2) {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-headline);
+  font-weight: 400;
   font-size: 1.6rem;
   line-height: 1.15;
   color: theme("colors.ink.DEFAULT");

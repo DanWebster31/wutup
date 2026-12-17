@@ -49,7 +49,7 @@ export function MobileMenu() {
             <ul className="space-y-2">
               {MAIN_NAV.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} onClick={close} className="block py-2 font-display text-4xl font-bold hover:text-teal-700">
+                  <Link href={n.href} onClick={close} className="block py-2 font-headline text-4xl hover:text-teal-700">
                     {n.label}
                   </Link>
                 </li>

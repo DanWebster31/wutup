@@ -33,6 +33,8 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-body)", "ui-rounded", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "ui-rounded", "system-ui", "sans-serif"],
+        // Page titles and section headings (h1, h2): bubbly like the logo.
+        headline: ["var(--font-headline)", "ui-rounded", "system-ui", "sans-serif"],
       },
       borderRadius: {
         "4xl": "2rem",
