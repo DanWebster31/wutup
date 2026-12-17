@@ -1,4 +1,4 @@
-// Link-preview images (1200×630), drawn with next/og in the site's colours and Fredoka Bold. The font is
+// Link-preview images (1200×630), drawn with next/og in the site's colours and Plus Jakarta Sans Bold (the site's heading font). The font is
 // fetched from Google Fonts (TrueType, only the letters on the card) and cached; if that fails the card
 // still renders in next/og's built-in sans.
 import { readFile } from "fs/promises";
@@ -45,12 +45,12 @@ export async function ogImageSrc(src: string | null | undefined): Promise<string
   }
 }
 
-/** Fredoka Bold for just these letters, as TrueType (next/og can't read WOFF2). Null on any failure. */
-async function fredoka(text: string): Promise<ArrayBuffer | null> {
+/** Plus Jakarta Sans Bold for just these letters, as TrueType (next/og can't read WOFF2). Null on any failure. */
+async function headingFont(text: string): Promise<ArrayBuffer | null> {
   try {
     // Without a modern browser User-Agent, Google Fonts serves TrueType.
     const css = await (
-      await fetch(`https://fonts.googleapis.com/css2?family=Fredoka:wght@700&text=${encodeURIComponent(text)}`, {
+      await fetch(`https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&text=${encodeURIComponent(text)}`, {
         signal: AbortSignal.timeout(4000),
         next: { revalidate: 60 * 60 * 24 * 7 },
       })
@@ -89,10 +89,10 @@ export { brandFile };
 /** The brand card: logo, big title, a line under it, the "WutUp?" bubble, and optionally a picture on the right. */
 export async function brandCard({ title, subtitle, image, tint = "#ebf8fc", logo = true }: { title: string; subtitle?: string; image?: string | null; tint?: string; logo?: boolean }) {
   const long = title.length > 26;
-  const [font, logoWide] = await Promise.all([fredoka(`WutUp?${title}${subtitle ?? ""}`), brandFile("logo-horizontal.svg")]);
+  const [font, logoWide] = await Promise.all([headingFont(`WutUp?${title}${subtitle ?? ""}`), brandFile("logo-horizontal.svg")]);
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: PAPER, padding: 56, fontFamily: font ? "Fredoka" : undefined }}>
+      <div style={{ display: "flex", width: "100%", height: "100%", background: PAPER, padding: 56, fontFamily: font ? "Plus Jakarta Sans" : undefined }}>
         <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "space-between", paddingRight: image ? 40 : 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {logo ? <img src={logoWide} alt="WutUp?" width={253} height={64} /> : <div style={{ display: "flex" }} />}
@@ -112,6 +112,6 @@ export async function brandCard({ title, subtitle, image, tint = "#ebf8fc", logo
         )}
       </div>
     ),
-    { ...OG_SIZE, fonts: font ? [{ name: "Fredoka", data: font, weight: 700, style: "normal" }] : undefined },
+    { ...OG_SIZE, fonts: font ? [{ name: "Plus Jakarta Sans", data: font, weight: 700, style: "normal" }] : undefined },
   );
 }

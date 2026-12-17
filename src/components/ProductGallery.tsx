@@ -6,7 +6,7 @@ import type { FwImage } from "@/lib/fourthwall-types";
  * Desktop: photos stacked down the left while the details stay in view on the right.
  */
 export function ProductGallery({ images, name }: { images: FwImage[]; name: string }) {
-  if (!images.length) return <div className="aspect-square rounded-3xl bg-paper" />;
+  if (!images.length) return <div className="aspect-square bg-tile" />;
   return (
     <div>
       <ul
@@ -16,7 +16,7 @@ export function ProductGallery({ images, name }: { images: FwImage[]; name: stri
         {images.map((img, i) => (
           <li
             key={img.id}
-            className={`relative aspect-square ${images.length === 1 ? "w-full" : "w-[88%]"} shrink-0 snap-center overflow-hidden rounded-3xl bg-paper md:w-auto ${
+            className={`relative aspect-square ${images.length === 1 ? "w-full" : "w-[88%]"} shrink-0 snap-center overflow-hidden bg-tile md:w-auto ${
               i === 0 || images.length === 2 ? "md:col-span-2" : ""
             }`}
           >

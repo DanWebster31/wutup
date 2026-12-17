@@ -1,4 +1,4 @@
-import { getContent } from "@/lib/content";
+import { DEFAULT_HERO_IMAGE, getContent } from "@/lib/content";
 import { Hero } from "@/components/home/Hero";
 import { FeaturedDrop } from "@/components/home/FeaturedDrop";
 import { CharacterStrip } from "@/components/home/CharacterStrip";
@@ -18,7 +18,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={organizationLd()} />
       <Hero
-        image={content.heroImage}
+        image={content.heroImage ?? DEFAULT_HERO_IMAGE}
         headline={content.heroHeadline}
         subhead={content.heroSubhead}
         buttonText={content.heroButtonText}

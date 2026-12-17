@@ -38,7 +38,7 @@ export function HomepageForm({ content, collections }: { content: Content; colle
       </Section>
 
       <Section title="Hero">
-        <ImageField ref={image} name="heroImage" label="Image" current={content.heroImage} hint="A wide lookbook photo works best. It's resized before upload." />
+        <ImageField ref={image} name="heroImage" label="Image" current={content.heroImage} hint="Shown full width with nothing on top; the headline and button go under it. Without one, the street-art header (the same as the Fourthwall shop) is shown. Resized before upload." />
         <Field name="heroHeadline" label="Headline" defaultValue={content.heroHeadline} maxLength={80} required />
         <Field name="heroSubhead" label="Line under it (optional)" defaultValue={content.heroSubhead} maxLength={200} />
         <div className="grid gap-5 sm:grid-cols-2">

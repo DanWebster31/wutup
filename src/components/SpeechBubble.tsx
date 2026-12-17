@@ -1,6 +1,6 @@
 /**
  * The brand's hand-lettered "WutUp?" speech bubble, as a sticker-ish label. Placeholder lettering
- * (Fredoka, slightly tilted) until Dan's hand-lettered art is in public/brand.
+ * (the heading font, slightly tilted) until Dan's hand-lettered art is in public/brand.
  */
 export function SpeechBubble({ children = "WutUp?", className = "", tail = "left" }: { children?: React.ReactNode; className?: string; tail?: "left" | "right" }) {
   return (

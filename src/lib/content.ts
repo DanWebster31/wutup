@@ -1,6 +1,9 @@
 import type { SiteContent } from "@prisma/client";
 import { db } from "./db";
 
+/** The street-art header shown when Admin → Homepage has no hero image. Same art as the Fourthwall shop. */
+export const DEFAULT_HERO_IMAGE = "/home/hero.jpg";
+
 export const DEFAULT_CONTENT: Omit<SiteContent, "updatedAt"> = {
   id: "site",
   announcementOn: false,

@@ -4,23 +4,26 @@ import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { CartButton } from "./cart/CartButton";
 
+/** Like the Fourthwall shop: the stacked logo in the middle, links on the left, the bag on the right. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-white/90 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="WutUp? home" className="-my-1 shrink-0">
-          <Logo decorative className="h-9 sm:h-10" />
-        </Link>
-        <nav aria-label="Main" className="hidden gap-6 font-display font-semibold md:flex">
-          {MAIN_NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-teal-700">
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-1">
-          <CartButton />
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-white">
+      <div className="container-page grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4 sm:h-20">
+        <div className="flex items-center">
           <MobileMenu />
+          <nav aria-label="Main" className="hidden gap-6 text-sm font-medium md:flex">
+            {MAIN_NAV.map((n) => (
+              <Link key={n.href} href={n.href} className="underline-offset-4 hover:underline">
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <Link href="/" aria-label="WutUp? home">
+          <Logo variant="stacked" decorative className="h-12 sm:h-16" />
+        </Link>
+        <div className="flex justify-end">
+          <CartButton />
         </div>
       </div>
     </header>

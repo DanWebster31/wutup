@@ -6,9 +6,9 @@ import { isExternal } from "@/lib/links";
 export async function AnnouncementBar() {
   const { announcementOn, announcementText, announcementLink } = await getContent();
   if (!announcementOn || !announcementText) return null;
-  const text = <span className="font-display font-semibold">{announcementText}</span>;
+  const text = <span className="font-semibold">{announcementText}</span>;
   return (
-    <div className="bg-ink px-4 py-2 text-center text-sm text-white">
+    <div className="bg-black px-4 py-3 text-center text-sm text-white">
       {announcementLink ? (
         <Link
           href={announcementLink}

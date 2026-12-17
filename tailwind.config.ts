@@ -27,6 +27,7 @@ const config: Config = {
         },
         ink: { DEFAULT: "#1a1a1a", soft: "#4a4a4a", faint: "#6b6b6b" },
         paper: "#fafaf7",
+        tile: "#e6e6e6", // product photo backdrop, as on the Fourthwall shop
         pop: { 300: "#ffd84d", 500: "#ffc400" }, // speech-bubble / sticker accent
       },
       fontFamily: {

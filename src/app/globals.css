@@ -4,7 +4,7 @@
 
 @layer base {
   html {
-    font-size: 17px;
+    font-size: 16px;
   }
   body {
     @apply bg-white text-ink antialiased;
@@ -14,7 +14,7 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-bold tracking-tight;
+    @apply font-display font-semibold tracking-tight;
   }
   :focus-visible {
     @apply outline-none ring-2 ring-teal-700 ring-offset-2;
@@ -23,11 +23,11 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display font-semibold transition
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-display text-sm font-semibold transition
       disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-teal-700 text-white hover:bg-teal-800;
+    @apply btn bg-ink text-white hover:bg-teal-700;
   }
   .btn-dark {
     @apply btn bg-ink text-white hover:bg-black;
@@ -36,7 +36,7 @@
     @apply btn border-2 border-ink bg-white text-ink hover:bg-ink hover:text-white;
   }
   .input {
-    @apply w-full rounded-2xl border-2 border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink-faint
+    @apply w-full border border-ink/25 bg-white px-4 py-3 text-ink placeholder:text-ink-faint
       focus:border-teal-700 focus:outline-none;
   }
   .label {
@@ -75,7 +75,7 @@
 }
 .rich :where(h2) {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.6rem;
   line-height: 1.15;
   color: theme("colors.ink.DEFAULT");

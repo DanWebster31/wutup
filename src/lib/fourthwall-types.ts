@@ -79,3 +79,13 @@ export function priceRange(product: Product): { from: Money; varies: boolean } |
 export function onSale(product: Product) {
   return product.variants.some((v) => v.compareAtPrice && v.compareAtPrice.value > v.unitPrice.value);
 }
+
+/** The product's colours, once each, in the order Fourthwall lists the variants (for the dots on product tiles). */
+export function productColors(product: Product) {
+  const seen = new Map<string, { name: string; swatch: string }>();
+  for (const v of product.variants) {
+    const c = v.attributes.color;
+    if (c && !seen.has(c.name)) seen.set(c.name, c);
+  }
+  return [...seen.values()];
+}
