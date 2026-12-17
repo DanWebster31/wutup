@@ -11,7 +11,7 @@ export const DEFAULT_CONTENT: Omit<SiteContent, "updatedAt"> = {
   announcementLink: null,
   heroImage: null,
   heroHeadline: "WutUp?",
-  heroSubhead: "Cheeky streetwear & stickers for people who say hi first.",
+  heroSubhead: "Silly Swag for Silly Folks",
   heroButtonText: "Shop the drop",
   heroButtonLink: "/shop",
   featuredCollection: null,

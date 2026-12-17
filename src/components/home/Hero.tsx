@@ -21,12 +21,12 @@ export function Hero({ image, headline, subhead, buttonText, buttonLink }: Props
         {isBrandName(headline) ? (
           <h1>
             {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG; next/image adds nothing here */}
-            <img src={WORDMARK_URL} alt={headline} width={2120} height={714} className="mx-auto -my-4 h-24 w-auto sm:-my-6 sm:h-36" />
+            <img src={WORDMARK_URL} alt={headline} width={2120} height={714} className="mx-auto -my-3 h-16 w-auto sm:h-20" />
           </h1>
         ) : (
           <h1 className="text-4xl sm:text-5xl">{headline}</h1>
         )}
-        {subhead && <p className="mx-auto mt-3 max-w-xl text-lg text-ink-soft">{subhead}</p>}
+        {subhead && <p className="mx-auto mt-3 max-w-xl text-xl text-ink-soft sm:text-2xl">{subhead}</p>}
         <Link
           href={buttonLink}
           {...(isExternal(buttonLink) ? { target: "_blank", rel: "noopener" } : {})}

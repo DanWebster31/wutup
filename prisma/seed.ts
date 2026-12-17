@@ -23,7 +23,7 @@ async function main() {
       announcementOn: true,
       announcementText: "Free sticker with every order 👋",
       heroHeadline: "WutUp?",
-      heroSubhead: "Cheeky streetwear & stickers for people who say hi first.",
+      heroSubhead: "Silly Swag for Silly Folks",
       featuredCollection: "drop-01",
       featuredHeading: "Drop 01",
     },
