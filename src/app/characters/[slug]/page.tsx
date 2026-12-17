@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { getCollectionProducts } from "@/lib/fourthwall";
 import { paragraphs, publishedCharacters } from "@/lib/characters";
 import { ProductGrid } from "@/components/ProductCard";
 import { CharacterCard } from "@/components/CharacterCard";
+import { SectionHeading } from "@/components/home/SectionHeading";
 
 export const revalidate = 3600;
 
@@ -42,7 +42,7 @@ export default async function CharacterPage({ params }: Props) {
   return (
     <>
       <section className="container-page grid items-center gap-8 py-10 sm:py-14 md:grid-cols-2 md:gap-14">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-teal-50">
+        <div className="relative aspect-square overflow-hidden bg-tile">
           {character.image && (
             <Image
               src={character.image}
@@ -56,8 +56,8 @@ export default async function CharacterPage({ params }: Props) {
           )}
         </div>
         <div>
-          <h1 className="text-5xl sm:text-7xl">{character.name}</h1>
-          <div className="mt-5 space-y-4 text-lg text-ink-soft">
+          <h1 className="text-4xl sm:text-5xl">{character.name}</h1>
+          <div className="mt-4 space-y-4 text-ink-soft">
             {paragraphs(character.description).map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -72,23 +72,20 @@ export default async function CharacterPage({ params }: Props) {
 
       {products.length > 0 && (
         <section id="gear" className="container-page scroll-mt-24 py-10" aria-labelledby="gear-heading">
-          <h2 id="gear-heading" className="mb-8 text-4xl">Wear {character.name.replace(/^The\s+/, "the ")}</h2>
+          <h2 id="gear-heading" className="mb-8 text-3xl sm:text-4xl">Wear {character.name.replace(/^The\s+/, "the ")}</h2>
           <ProductGrid products={products} />
         </section>
       )}
 
       {others.length > 0 && (
         <section className="container-page py-16" aria-labelledby="others-heading">
-          <div className="mb-8 flex items-end justify-between gap-4">
-            <h2 id="others-heading" className="text-4xl">The rest of the crew</h2>
-            <Link href="/characters" className="shrink-0 font-display font-semibold underline-offset-4 hover:underline">
-              All <span aria-hidden>→</span>
-            </Link>
+          <div id="others-heading">
+            <SectionHeading title="The rest of the crew" href="/characters" linkText="All" />
           </div>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {others.map((c, i) => (
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+            {others.map((c) => (
               <li key={c.id}>
-                <CharacterCard name={c.name} slug={c.slug} image={c.image} index={i + 1} />
+                <CharacterCard name={c.name} slug={c.slug} image={c.image} />
               </li>
             ))}
           </ul>

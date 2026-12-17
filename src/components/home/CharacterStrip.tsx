@@ -17,10 +17,10 @@ export async function CharacterStrip() {
           <SectionHeading title="Meet the crew" href="/characters" />
         </div>
       </div>
-      <ul className="container-page flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto pb-2 sm:scroll-px-6 lg:scroll-px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {characters.map((c, i) => (
+      <ul className="container-page flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto lg:gap-6 pb-2 sm:scroll-px-6 lg:scroll-px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {characters.map((c) => (
           <li key={c.id} className="w-[60%] shrink-0 snap-start sm:w-[34%] lg:w-[22%]">
-            <CharacterCard {...c} index={i} />
+            <CharacterCard {...c} />
           </li>
         ))}
       </ul>

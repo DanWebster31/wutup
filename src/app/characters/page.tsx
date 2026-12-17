@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { publishedCharacters } from "@/lib/characters";
 import { CharacterCard } from "@/components/CharacterCard";
-import { SpeechBubble } from "@/components/SpeechBubble";
 
 export const revalidate = 3600;
 
@@ -15,21 +14,18 @@ export default async function CharactersPage() {
   const characters = await publishedCharacters();
   return (
     <div className="container-page py-10 sm:py-14">
-      <div className="max-w-2xl">
-        <SpeechBubble className="mb-6 text-xl" />
-        <h1 className="text-5xl sm:text-7xl">Meet the crew</h1>
-        <p className="mt-4 text-lg text-ink-soft">Everyone here says hi first. Pick a favorite and wear it.</p>
-      </div>
+      <h1 className="text-3xl sm:text-4xl">Meet the crew</h1>
+      <p className="mt-2 text-ink-soft">Everyone here says hi first. Pick a favorite and wear it.</p>
       {characters.length ? (
-        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-          {characters.map((c, i) => (
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+          {characters.map((c) => (
             <li key={c.id}>
-              <CharacterCard name={c.name} slug={c.slug} image={c.image} index={i} />
+              <CharacterCard name={c.name} slug={c.slug} image={c.image} />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-12 rounded-3xl bg-paper px-6 py-12 text-center text-ink-soft">The crew is getting ready. Back soon.</p>
+        <p className="mt-8 bg-paper px-6 py-12 text-center text-ink-soft">The crew is getting ready. Back soon.</p>
       )}
     </div>
   );

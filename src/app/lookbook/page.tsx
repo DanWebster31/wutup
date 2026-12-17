@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getProduct } from "@/lib/fourthwall";
-import { SpeechBubble } from "@/components/SpeechBubble";
 
 // Rebuilt hourly, and right away when Admin → Lookbook changes.
 export const revalidate = 3600;
@@ -37,17 +36,14 @@ export default async function LookbookPage() {
 
   return (
     <div className="container-page py-10 sm:py-14">
-      <div className="max-w-2xl">
-        <SpeechBubble className="mb-6 text-xl" />
-        <h1 className="text-5xl sm:text-7xl">Lookbook</h1>
-        <p className="mt-4 text-lg text-ink-soft">WutUp? out in the wild.</p>
-      </div>
+      <h1 className="text-3xl sm:text-4xl">Lookbook</h1>
+      <p className="mt-2 text-ink-soft">WutUp? out in the wild.</p>
       {photos.length ? (
-        <ul className="mt-12 gap-4 [column-fill:_balance] columns-1 sm:columns-2 lg:columns-3">
+        <ul className="mt-8 gap-4 [column-fill:_balance] columns-1 sm:columns-2 lg:columns-3 lg:gap-6">
           {photos.map((p, i) => {
             const product = p.productSlug ? products.get(p.productSlug) : undefined;
             return (
-              <li key={p.id} className="mb-4 break-inside-avoid">
+              <li key={p.id} className="mb-6 break-inside-avoid">
                 <figure>
                   <Image
                     src={p.image}
@@ -56,13 +52,13 @@ export default async function LookbookPage() {
                     height={p.height ?? 2000}
                     priority={i < 2}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="h-auto w-full rounded-3xl bg-paper"
+                    className="h-auto w-full bg-tile"
                   />
                   {(p.caption || product) && (
-                    <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1">
+                    <figcaption className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
                       {p.caption && <span>{p.caption}</span>}
                       {product && (
-                        <Link href={`/products/${p.productSlug}`} className="font-display text-sm font-semibold text-teal-700 underline-offset-4 hover:underline">
+                        <Link href={`/products/${p.productSlug}`} className="font-medium underline underline-offset-4 hover:text-teal-700">
                           Shop the {product} <span aria-hidden>→</span>
                         </Link>
                       )}
@@ -74,7 +70,7 @@ export default async function LookbookPage() {
           })}
         </ul>
       ) : (
-        <p className="mt-12 rounded-3xl bg-paper px-6 py-12 text-center text-ink-soft">Fresh photos coming soon. 📸</p>
+        <p className="mt-8 bg-paper px-6 py-12 text-center text-ink-soft">Fresh photos coming soon. 📸</p>
       )}
     </div>
   );
