@@ -12,10 +12,10 @@ export function Hero({ image, headline, subhead, buttonText, buttonLink }: Props
   return (
     <section>
       {/* Full width at the photo's own shape, so the sides are never cropped and the height scales with
-          the width. On big screens it stops at 600px tall: the photo sits on the bottom and the extra
+          the width. On big screens it stops at 800px tall: the photo sits on the bottom and the extra
           comes off the top, keeping the characters' feet in. (width/height are only a placeholder shape
           until the photo loads; the browser then uses the photo's real proportions.) */}
-      <div className="flex max-h-[600px] items-end overflow-hidden bg-tile">
+      <div className="flex max-h-[800px] items-end overflow-hidden bg-tile">
         <Image
           src={image}
           alt=""
