@@ -11,10 +11,9 @@ type Props = { image: string; headline: string; subhead: string; buttonText: str
 export function Hero({ image, headline, subhead, buttonText, buttonLink }: Props) {
   return (
     <section>
-      {/* Phones: 5:3, full width. Wider screens: a fixed 9:4 (the shape of the current street-art photo,
-          2400 × 1058), never taller than 70% of the window — so on big screens it stops getting wider and
-          sits centred instead of being cropped harder. Any cropping comes off the top, keeping feet in. */}
-      <div className="relative mx-auto aspect-[5/3] w-full bg-tile md:aspect-[9/4] md:max-w-[calc(70svh*9/4)]">
+      {/* Full width at 16:9 on every screen, so the height scales with the width. Any cropping comes off
+          the top, keeping the characters' feet in. */}
+      <div className="relative aspect-video w-full bg-tile">
         <Image src={image} alt="" fill priority sizes="100vw" unoptimized={image.endsWith(".svg")} className="object-cover object-bottom" />
       </div>
       <div className="container-page py-10 text-center sm:py-14">
