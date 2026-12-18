@@ -11,7 +11,7 @@ import { requireAdmin } from "../guard";
 
 const text = (formData: FormData, name: string, max: number) => String(formData.get(name) ?? "").trim().slice(0, max);
 
-/** Admin → Homepage: hero, announcement bar and featured drop (the one SiteContent row). */
+/** Admin → Homepage: announcement bar, hero, featured drop and content background (the one SiteContent row). */
 export async function saveHomepage(_: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin();
   const current = await db.siteContent.findUnique({ where: { id: "site" } });
@@ -38,18 +38,12 @@ export async function saveHomepage(_: FormState, formData: FormData): Promise<Fo
     return { error: "That collection isn't in Fourthwall any more. Pick another." };
   }
 
-  // Hero image: a new upload replaces the old one; "remove" clears it.
-  let heroImage = current?.heroImage ?? null;
-  const upload = formData.get("heroImage");
-  if (isUpload(upload)) {
-    try {
-      heroImage = await savePhoto(upload);
-    } catch (err) {
-      return { error: err instanceof Error ? err.message : "The photo didn't upload." };
-    }
-  } else if (formData.get("removeHeroImage") === "on") {
-    heroImage = null;
-  }
+  // Pictures: a new upload replaces the old one; "remove" clears it (back to the default).
+  const heroImage = await picture(formData, "heroImage", current?.heroImage ?? null);
+  if (typeof heroImage === "object" && heroImage) return heroImage;
+  const contentBackground = await picture(formData, "contentBackground", current?.contentBackground ?? null);
+  if (typeof contentBackground === "object" && contentBackground) return contentBackground;
+  const contentBackgroundOn = formData.get("contentBackgroundOn") === "on";
 
   const data = {
     announcementOn,
@@ -62,11 +56,30 @@ export async function saveHomepage(_: FormState, formData: FormData): Promise<Fo
     heroButtonLink,
     featuredCollection,
     featuredHeading,
+    contentBackground,
+    contentBackgroundOn,
   };
   await db.siteContent.upsert({ where: { id: "site" }, update: data, create: { id: "site", ...data } });
-  if (current?.heroImage && current.heroImage !== heroImage) await deleteStoredFiles([current.heroImage]);
+  const replaced = [current?.heroImage, current?.contentBackground].filter(
+    (url): url is string => !!url && url !== heroImage && url !== contentBackground,
+  );
+  if (replaced.length) await deleteStoredFiles(replaced);
 
-  // The announcement bar is on every page, so refresh them all.
+  // The announcement bar and content background are on every page, so refresh them all.
   revalidatePath("/", "layout");
   return { ok: true, message: "Saved ✓" };
+}
+
+/** The URL to keep for an image field: a new upload's, null if removed, else the current one. Errors come back as FormState. */
+async function picture(formData: FormData, name: string, current: string | null): Promise<string | null | FormState> {
+  const upload = formData.get(name);
+  if (isUpload(upload)) {
+    try {
+      return await savePhoto(upload);
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : "The photo didn't upload." };
+    }
+  }
+  if (formData.get(`remove${name[0]!.toUpperCase()}${name.slice(1)}`) === "on") return null;
+  return current;
 }

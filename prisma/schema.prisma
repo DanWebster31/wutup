@@ -72,6 +72,10 @@ model SiteContent {
   featuredCollection String? // Fourthwall collection slug
   featuredHeading    String?
 
+  // Behind the main content of every page (not the header or footer). Null = the brick texture.
+  contentBackground   String?
+  contentBackgroundOn Boolean @default(true)
+
   updatedAt DateTime @updatedAt
 }
 

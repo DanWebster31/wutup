@@ -23,10 +23,17 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export function HomepageForm({ content, collections }: { content: Content; collections: Collection[] }) {
   const image = useRef<ImageFieldHandle>(null);
-  const { state, pending, onSubmit } = useFormAction(saveHomepage, (fd) => image.current?.addTo(fd));
+  const background = useRef<ImageFieldHandle>(null);
+  const { state, pending, onSubmit } = useFormAction(saveHomepage, (fd) => {
+    image.current?.addTo(fd);
+    background.current?.addTo(fd);
+  });
   const [announcementOn, setAnnouncementOn] = useState(content.announcementOn);
   useEffect(() => {
-    if (state?.ok) image.current?.reset();
+    if (state?.ok) {
+      image.current?.reset();
+      background.current?.reset();
+    }
   }, [state]);
 
   return (
@@ -59,6 +66,18 @@ export function HomepageForm({ content, collections }: { content: Content; colle
           <p className="mt-1 text-sm text-ink-soft">Its products show on the homepage. Make new collections in Fourthwall&apos;s dashboard.</p>
         </div>
         <Field name="featuredHeading" label="Heading (optional)" defaultValue={content.featuredHeading ?? ""} maxLength={80} placeholder="Uses the collection's name if empty" />
+      </Section>
+
+      <Section title="Content background">
+        <Toggle name="contentBackgroundOn" label="Show a background behind every page's content" defaultChecked={content.contentBackgroundOn} />
+        <ImageField
+          ref={background}
+          name="contentBackground"
+          label="Picture"
+          current={content.contentBackground}
+          aspect="aspect-[25/18]"
+          hint="Fills the page between the header and the footer, full width, repeating down long pages. Keep it light and plain so text stays easy to read. Without one, the white brick texture is used. Resized before upload."
+        />
       </Section>
 
       <SaveBar pending={pending} label="Save homepage" state={state} />

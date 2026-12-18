@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { DEFAULT_CONTENT_BACKGROUND, getContent } from "@/lib/content";
 
 // Titan One for page titles and section headings: a free lookalike of the logo's lettering (Adobe's
 // Sausage). The Fourthwall shop's type for the rest, so the two sites still feel like one: Plus
@@ -28,7 +29,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Admin → Homepage → Content background, behind everything between the header and the footer.
+  const { contentBackground, contentBackgroundOn } = await getContent();
+  const background = contentBackgroundOn ? (contentBackground ?? DEFAULT_CONTENT_BACKGROUND) : null;
   return (
     <html lang="en" className={`${headline.variable} ${display.variable} ${body.variable}`}>
       <body className="flex min-h-screen flex-col font-sans">
@@ -38,7 +42,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CartProvider>
           <AnnouncementBar />
           <SiteHeader />
-          <main id="main" className="flex-1">
+          <main
+            id="main"
+            className="content-bg flex-1"
+            style={background ? { backgroundImage: `url(${JSON.stringify(background)})` } : undefined}
+          >
             {children}
           </main>
           <SiteFooter />

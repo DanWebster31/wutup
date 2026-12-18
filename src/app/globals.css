@@ -48,6 +48,13 @@
 }
 
 @layer components {
+  /* Content background (layout.tsx): full width, repeating down the page. Never narrower than 1000px,
+     so on phones the texture isn't shrunk to tiny bricks. */
+  .content-bg {
+    background-position: top center;
+    background-repeat: repeat-y;
+    background-size: max(100%, 1000px) auto;
+  }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-display text-sm font-semibold transition
       disabled:cursor-not-allowed disabled:opacity-60;
