@@ -55,6 +55,11 @@
     background-repeat: repeat-y;
     background-size: max(100%, 1000px) auto;
   }
+  /* Admin pages stay plain white (the admin layout's wrapper has class "admin"). !important beats the
+     inline background-image set in layout.tsx. */
+  .content-bg:has(> .admin) {
+    background-image: none !important;
+  }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-display text-sm font-semibold transition
       disabled:cursor-not-allowed disabled:opacity-60;
