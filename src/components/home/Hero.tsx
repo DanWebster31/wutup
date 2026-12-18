@@ -16,7 +16,7 @@ export function Hero({ image, headline, subhead, buttonText, buttonLink }: Props
         <Image src={image} alt="" fill priority sizes="100vw" unoptimized={image.endsWith(".svg")} className="object-cover" />
       </div>
       <div className="container-page py-10 text-center sm:py-14">
-        <h1 className="text-4xl sm:text-5xl">{headline}</h1>
+        <h1 className="text-[1.55rem] sm:text-5xl">{headline}</h1>
         {subhead && <p className="mx-auto mt-3 max-w-xl text-xl text-ink-soft sm:text-2xl">{subhead}</p>}
         <Link
           href={buttonLink}
