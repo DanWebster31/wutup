@@ -27,7 +27,7 @@ export function HeaderLogo() {
       className={`absolute left-1/2 -translate-x-1/2 rounded-[50%] transition-all duration-200 motion-reduce:transition-none ${hanging ? "top-1" : "top-1/2 -translate-y-1/2"}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG; next/image adds nothing here */}
-      <img src={LOGO_HEADER_URL} alt="" width={261} height={184} className={`w-auto transition-all duration-200 motion-reduce:transition-none ${hanging ? "h-28 sm:h-40" : "h-16 sm:h-20"}`} />
+      <img src={LOGO_HEADER_URL} alt="" width={261} height={184} className={`w-auto transition-all duration-200 motion-reduce:transition-none ${hanging ? "h-24 sm:h-40" : "h-16 sm:h-20"}`} />
     </Link>
   );
 }
