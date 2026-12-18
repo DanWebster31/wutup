@@ -1,21 +1,19 @@
-import type { Metadata } from "next";
 import { publishedCharacters } from "@/lib/characters";
 import { CharacterCard } from "@/components/CharacterCard";
+import { pageMetadata } from "@/components/InfoPage";
+import { getPage } from "@/lib/pages";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Characters",
-  description: "Meet the WutUp? crew: a dog, an octopus, two mugs, two beers, a phone and a bird — all saying WutUp?",
-  alternates: { canonical: "/characters" },
-};
+// Title and intro: Admin → Pages.
+export const generateMetadata = () => pageMetadata("characters");
 
 export default async function CharactersPage() {
-  const characters = await publishedCharacters();
+  const [characters, page] = await Promise.all([publishedCharacters(), getPage("characters")]);
   return (
     <div className="container-page py-10 sm:py-14">
-      <h1 className="text-3xl sm:text-4xl">Meet the crew</h1>
-      <p className="mt-2 text-ink-soft">Everyone here says hi first. Pick a favorite and wear it.</p>
+      <h1 className="text-3xl sm:text-4xl">{page.title}</h1>
+      {page.intro && <p className="mt-2 text-ink-soft">{page.intro}</p>}
       {characters.length ? (
         <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
           {characters.map((c) => (

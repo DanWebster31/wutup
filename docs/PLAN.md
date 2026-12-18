@@ -64,7 +64,7 @@ Admin (`/admin`, tabs): Overview · Homepage (hero, announcement, featured drop)
 - Fourthwall: connect a checkout domain (e.g. `checkout.wutupco.com`) or tell me the shop's Fourthwall domain → `FOURTHWALL_CHECKOUT_DOMAIN`.
 - Fourthwall: add a webhook to `https://wutupco.com/api/webhooks/fourthwall` for Product created / Product updated / Collection updated → copy its secret to `FOURTHWALL_WEBHOOK_SECRET`.
 - Create the Fourthwall collections the site points at (e.g. one per character, plus a "drop" collection).
-- ✅ Logo and icon are in `public/brand`. Still to send: the hand-lettered "WutUp?" speech bubble (SVG) for `SpeechBubble`, and the character art (PNG with a transparent background, uploaded in Admin → Characters).
+- ✅ Logo and icon are in `public/brand`. Still to send: the character art (PNG with a transparent background, uploaded in Admin → Characters).
 - Vercel project + Neon + Blob, same as Help Never Hurts (DEPLOY.md).
 - Domains: `wutupco.com` + `www`, and `wutup.co` set to redirect.
 

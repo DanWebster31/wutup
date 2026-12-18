@@ -79,6 +79,20 @@ model SiteContent {
   updatedAt DateTime @updatedAt
 }
 
+// Admin → Pages: overrides for the public pages' words and whether they're linked in the nav.
+// No row = the page's defaults in src/lib/pages.ts. slug is the page key there (about, privacy, shop…).
+model Page {
+  slug        String   @id
+  title       String
+  navLabel    String
+  intro       String   @default("")
+  body        String   @default("") // simple formatting: ## heading, - list, **bold**, [link](/shop)
+  updated     String   @default("") // "Last updated …" line; blank hides it
+  description String   @default("") // search results and link previews
+  showInNav   Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+}
+
 model Character {
   id          String   @id @default(cuid())
   name        String

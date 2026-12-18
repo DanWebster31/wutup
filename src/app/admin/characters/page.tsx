@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { NavCheckbox } from "@/components/admin/NavCheckbox";
 import { db } from "@/lib/db";
+import { getPage } from "@/lib/pages";
 import { requireAdminPage } from "../guard";
 import { MoveButtons } from "./MoveButtons";
 
@@ -8,7 +10,10 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminCharacters({ searchParams }: { searchParams: { saved?: string; deleted?: string } }) {
   await requireAdminPage("/admin/characters");
-  const characters = await db.character.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] });
+  const [characters, page] = await Promise.all([
+    db.character.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }),
+    getPage("characters"),
+  ]);
   return (
     <div className="max-w-3xl">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -18,6 +23,9 @@ export default async function AdminCharacters({ searchParams }: { searchParams: 
       <p className="mt-2 text-ink-soft">
         In this order on the homepage and /characters. Each one can link to a Fourthwall collection of their products.
       </p>
+      <div className="mt-4">
+        <NavCheckbox slug="characters" defaultChecked={page.showInNav} label="Show Characters in the nav" />
+      </div>
       {(searchParams.saved || searchParams.deleted) && (
         <p role="status" className="mt-4 rounded-2xl bg-teal-50 px-4 py-2 text-sm">{searchParams.saved ? "Saved ✓" : "Deleted ✓"}</p>
       )}

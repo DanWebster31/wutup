@@ -7,6 +7,7 @@ import { signOut } from "next-auth/react";
 const TABS = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/homepage", label: "Homepage" },
+  { href: "/admin/pages", label: "Pages" },
   { href: "/admin/characters", label: "Characters" },
   { href: "/admin/lookbook", label: "Lookbook" },
   { href: "/admin/signups", label: "Signups" },

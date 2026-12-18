@@ -3,23 +3,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getProduct } from "@/lib/fourthwall";
+import { getPage } from "@/lib/pages";
 
 // Rebuilt hourly, and right away when Admin → Lookbook changes.
 export const revalidate = 3600;
 
-const DESCRIPTION = "WutUp? out in the wild: tees, hoodies and stickers on people who say hi first.";
-
 /** The first lookbook photo is the link preview (the brand card until there is one). */
 export async function generateMetadata(): Promise<Metadata> {
-  const first = await db.lookbookPhoto.findFirst({ orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] });
+  const [first, page] = await Promise.all([
+    db.lookbookPhoto.findFirst({ orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] }),
+    getPage("lookbook"),
+  ]);
+  const description = page.description || undefined;
   return {
-    title: "Lookbook",
-    description: DESCRIPTION,
+    title: page.title,
+    description,
     alternates: { canonical: "/lookbook" },
     ...(first && {
       openGraph: {
-        title: "Lookbook · WutUp?",
-        description: DESCRIPTION,
+        title: `${page.title} · WutUp?`,
+        description,
         images: [{ url: first.image, width: first.width ?? undefined, height: first.height ?? undefined, alt: first.caption || "WutUp? lookbook" }],
       },
     }),
@@ -27,7 +30,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LookbookPage() {
-  const photos = await db.lookbookPhoto.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] });
+  const [photos, page] = await Promise.all([
+    db.lookbookPhoto.findMany({ orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] }),
+    getPage("lookbook"),
+  ]);
   // "Shop this look" only for products Fourthwall still has (there's no product-deleted webhook).
   const slugs = [...new Set(photos.map((p) => p.productSlug).filter((s): s is string => !!s))];
   const products = new Map(
@@ -36,8 +42,8 @@ export default async function LookbookPage() {
 
   return (
     <div className="container-page py-10 sm:py-14">
-      <h1 className="text-3xl sm:text-4xl">Lookbook</h1>
-      <p className="mt-2 text-ink-soft">WutUp? out in the wild.</p>
+      <h1 className="text-3xl sm:text-4xl">{page.title}</h1>
+      {page.intro && <p className="mt-2 text-ink-soft">{page.intro}</p>}
       {photos.length ? (
         <ul className="mt-8 gap-4 [column-fill:_balance] columns-1 sm:columns-2 lg:columns-3 lg:gap-6">
           {photos.map((p, i) => {

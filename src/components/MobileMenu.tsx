@@ -3,20 +3,16 @@
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { MAIN_NAV } from "@/lib/nav";
+import type { NavLink } from "@/lib/pages";
 import { useModal } from "./useModal";
 import { Logo } from "./Logo";
-
-const MORE = [
-  { href: "/contact", label: "Contact" },
-  { href: "/shipping-returns", label: "Shipping & Returns" },
-];
 
 /**
  * Phones: a ☰ button that opens the menu full-screen. The panel is portaled to <body>: the header's
  * backdrop blur would otherwise trap a `fixed` panel inside the header's 64px box.
+ * Links: the pages switched on in Admin → Pages (`getNav`).
  */
-export function MobileMenu() {
+export function MobileMenu({ main, more }: { main: NavLink[]; more: NavLink[] }) {
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -47,7 +43,7 @@ export function MobileMenu() {
           </div>
           <nav aria-label="Main" className="container-page flex-1 overflow-y-auto py-6">
             <ul className="space-y-2">
-              {MAIN_NAV.map((n) => (
+              {main.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} onClick={close} className="block py-2 font-headline text-4xl hover:text-teal-700">
                     {n.label}
@@ -55,8 +51,9 @@ export function MobileMenu() {
                 </li>
               ))}
             </ul>
+            {more.length > 0 && (
             <ul className="mt-8 space-y-3 border-t border-ink/10 pt-6">
-              {MORE.map((n) => (
+              {more.map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} onClick={close} className="text-lg text-ink-soft hover:text-ink">
                     {n.label}
@@ -64,6 +61,7 @@ export function MobileMenu() {
                 </li>
               ))}
             </ul>
+            )}
           </nav>
         </div>,
           document.body,
