@@ -15,7 +15,7 @@ export async function SiteHeader() {
       <div className="container-page relative grid h-16 grid-cols-2 items-center gap-4 sm:h-20">
         <div className="flex items-center">
           <MobileMenu main={nav.header} more={nav.phoneMore} />
-          <nav aria-label="Main" className="hidden gap-6 text-sm font-medium md:flex">
+          <nav aria-label="Main" className="hidden gap-7 text-lg font-bold md:flex">
             {nav.header.map((n) => (
               <Link key={n.href} href={n.href} className="underline-offset-4 hover:underline">
                 {n.label}
