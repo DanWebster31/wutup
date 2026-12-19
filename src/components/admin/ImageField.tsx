@@ -18,6 +18,8 @@ type Props = {
   /** Keep transparent backgrounds (character art). */
   transparent?: boolean;
   maxSize?: number;
+  /** JPEG quality 0–1 (default 0.85). Higher for big pictures with line art, like the hero. */
+  quality?: number;
   aspect?: string;
 };
 
@@ -26,7 +28,7 @@ type Props = {
  * previewed, then sent with the form as `name`. Ticking "Remove" sends `remove<Name>=on`.
  */
 export const ImageField = forwardRef<ImageFieldHandle, Props>(function ImageField(
-  { name, label, current, hint, transparent = false, maxSize = 2400, aspect = "aspect-[16/9]" },
+  { name, label, current, hint, transparent = false, maxSize = 2400, quality, aspect = "aspect-[16/9]" },
   ref,
 ) {
   const [picked, setPicked] = useState<PreparedPhoto | null>(null);
@@ -63,7 +65,7 @@ export const ImageField = forwardRef<ImageFieldHandle, Props>(function ImageFiel
     if (!file) return;
     setBusy(true);
     try {
-      const photo = await preparePhoto(file, { maxSize, transparent });
+      const photo = await preparePhoto(file, { maxSize, quality, transparent });
       setPicked(photo);
       setPreview(URL.createObjectURL(photo.file));
       setRemove(false);

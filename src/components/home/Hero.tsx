@@ -23,6 +23,8 @@ export function Hero({ image, headline, subhead, buttonText, buttonLink }: Props
           height={1058}
           priority
           sizes="100vw"
+          // Line art shows compression badly: well above the default 75.
+          quality={92}
           unoptimized={image.endsWith(".svg")}
           className="block h-auto w-full shrink-0"
         />
