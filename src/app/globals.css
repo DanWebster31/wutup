@@ -50,15 +50,28 @@
 @layer components {
   /* Content background (layout.tsx): full width, repeating down the page. Never narrower than 1000px,
      so on phones the texture isn't shrunk to tiny bricks. */
+  /* The picture stays still while the page scrolls over it (parallax). It's a `fixed` layer behind the
+     content, clipped to <main> by clip-path, so it never shows behind the header or footer. Not
+     background-attachment: fixed, which iPhone Safari ignores. The URL comes from layout.tsx as
+     --content-bg. (clip-path would also clip any `fixed` element inside <main>: portal those to <body>.) */
   .content-bg {
+    position: relative;
+    clip-path: inset(0);
+  }
+  .content-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--content-bg, none);
     background-position: top center;
     background-repeat: repeat-y;
     background-size: max(100%, 1000px) auto;
   }
-  /* Admin pages stay plain white (the admin layout's wrapper has class "admin"). !important beats the
-     inline background-image set in layout.tsx. */
-  .content-bg:has(> .admin) {
-    background-image: none !important;
+  /* Admin pages stay plain white (the admin layout's wrapper has class "admin"). */
+  .content-bg:has(> .admin)::before {
+    background-image: none;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-display text-sm font-semibold transition

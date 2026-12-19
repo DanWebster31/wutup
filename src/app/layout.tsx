@@ -45,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main
             id="main"
             className="content-bg flex-1"
-            style={background ? { backgroundImage: `url(${JSON.stringify(background)})` } : undefined}
+            style={background ? ({ "--content-bg": `url(${JSON.stringify(background)})` } as React.CSSProperties) : undefined}
           >
             {children}
           </main>
