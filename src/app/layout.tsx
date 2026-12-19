@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
-import { DEFAULT_CONTENT_BACKGROUND, getContent } from "@/lib/content";
+import { DEFAULT_CONTENT_BACKGROUND, DEFAULT_META_DESCRIPTION, DEFAULT_META_TITLE, getContent } from "@/lib/content";
 
 // Titan One for page titles and section headings: a free lookalike of the logo's lettering (Adobe's
 // Sausage). The Fourthwall shop's type for the rest, so the two sites still feel like one: Plus
@@ -19,10 +19,10 @@ const body = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"],
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "WutUp? — Cheeky streetwear & stickers",
+    default: DEFAULT_META_TITLE,
     template: "%s · WutUp?",
   },
-  description: "Unisex streetwear and stickers starring a waving hand, a dog, an octopus, mugs, beers, a phone and a bird — all saying WutUp?",
+  description: DEFAULT_META_DESCRIPTION,
   openGraph: { siteName: "WutUp?", type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };

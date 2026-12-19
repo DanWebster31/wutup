@@ -21,7 +21,11 @@ export const DEFAULT_CONTENT: Omit<SiteContent, "updatedAt"> = {
   featuredHeading: null,
   contentBackground: null,
   contentBackgroundOn: true,
+  metaTitle: "",
+  metaDescription: "",
 };
+
+export { DEFAULT_META_DESCRIPTION, DEFAULT_META_TITLE } from "./content-defaults";
 
 /** The editable site content (Admin → Homepage), or the defaults before anything is saved. */
 // cache(): the layout (announcement bar, content background) and the page share one read per request.

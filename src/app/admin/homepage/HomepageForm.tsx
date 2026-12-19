@@ -7,6 +7,7 @@ import { useFormAction } from "@/components/useFormAction";
 import { ImageField, type ImageFieldHandle } from "@/components/admin/ImageField";
 import { Toggle } from "@/components/admin/Toggle";
 import { Field, SaveBar } from "@/components/admin/Field";
+import { DEFAULT_META_DESCRIPTION, DEFAULT_META_TITLE } from "@/lib/content-defaults";
 import { saveHomepage } from "./actions";
 
 type Content = Omit<SiteContent, "updatedAt">;
@@ -78,6 +79,11 @@ export function HomepageForm({ content, collections }: { content: Content; colle
           aspect="aspect-[25/18]"
           hint="Fills the page between the header and the footer, full width, repeating down long pages. Keep it light and plain so text stays easy to read. Without one, the white brick texture is used. Resized before upload."
         />
+      </Section>
+
+      <Section title="Search & link previews">
+        <Field name="metaTitle" label="Title" defaultValue={content.metaTitle} maxLength={70} placeholder={DEFAULT_META_TITLE} hint="The homepage's title in Google results, the browser tab and link previews. About 60 characters. Leave blank for the one shown." />
+        <Field name="metaDescription" label="Description" multiline rows={3} defaultValue={content.metaDescription} maxLength={200} placeholder={DEFAULT_META_DESCRIPTION} hint="The line under the title in Google results and link previews. About 150 characters. Leave blank for the one shown. Google can take a few days to pick up a change." />
       </Section>
 
       <SaveBar pending={pending} label="Save homepage" state={state} />

@@ -1,4 +1,5 @@
-import { DEFAULT_HERO_IMAGE, getContent } from "@/lib/content";
+import type { Metadata } from "next";
+import { DEFAULT_HERO_IMAGE, DEFAULT_META_DESCRIPTION, DEFAULT_META_TITLE, getContent } from "@/lib/content";
 import { Hero } from "@/components/home/Hero";
 import { FeaturedDrop } from "@/components/home/FeaturedDrop";
 import { CharacterStrip } from "@/components/home/CharacterStrip";
@@ -9,7 +10,19 @@ import { organizationLd } from "@/lib/structured-data";
 // Rebuilt hourly, and right away when an admin saves (revalidatePath) or Fourthwall's webhook fires.
 export const revalidate = 3600;
 
-export const metadata = { alternates: { canonical: "/" } };
+/** Admin → Homepage → Search & link previews. `absolute`: no " · WutUp?" added on the homepage. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { metaTitle, metaDescription } = await getContent();
+  const title = metaTitle || DEFAULT_META_TITLE;
+  const description = metaDescription || DEFAULT_META_DESCRIPTION;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/" },
+    openGraph: { title, description },
+    twitter: { title, description },
+  };
+}
 
 export default async function HomePage() {
   const content = await getContent();

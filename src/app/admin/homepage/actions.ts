@@ -44,6 +44,8 @@ export async function saveHomepage(_: FormState, formData: FormData): Promise<Fo
   const contentBackground = await picture(formData, "contentBackground", current?.contentBackground ?? null);
   if (typeof contentBackground === "object" && contentBackground) return contentBackground;
   const contentBackgroundOn = formData.get("contentBackgroundOn") === "on";
+  const metaTitle = text(formData, "metaTitle", 70);
+  const metaDescription = text(formData, "metaDescription", 200);
 
   const data = {
     announcementOn,
@@ -58,6 +60,8 @@ export async function saveHomepage(_: FormState, formData: FormData): Promise<Fo
     featuredHeading,
     contentBackground,
     contentBackgroundOn,
+    metaTitle,
+    metaDescription,
   };
   await db.siteContent.upsert({ where: { id: "site" }, update: data, create: { id: "site", ...data } });
   const replaced = [current?.heroImage, current?.contentBackground].filter(

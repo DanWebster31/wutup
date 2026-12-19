@@ -76,6 +76,10 @@ model SiteContent {
   contentBackground   String?
   contentBackgroundOn Boolean @default(true)
 
+  // The homepage in Google results and link previews. Blank = the defaults in src/lib/content.ts.
+  metaTitle       String @default("")
+  metaDescription String @default("")
+
   updatedAt DateTime @updatedAt
 }
 
