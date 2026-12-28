@@ -1,14 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroScenes } from "./HeroScenes";
 import { isExternal } from "@/lib/links";
 
-type Props = { image: string; headline: string; subhead: string; buttonText: string; buttonLink: string };
+type Props = { scenes: boolean; image: string; headline: string; subhead: string; buttonText: string; buttonLink: string };
 
 /**
- * Admin → Homepage → Hero. Like the Fourthwall shop: the picture full width with nothing on top of it
+ * Admin → Homepage → Hero: the characters with changing scenes, or one picture. Like the Fourthwall shop: the picture full width with nothing on top of it
  * (the art is busy, and words would cover the characters), then the headline and button under it.
  */
-export function Hero({ image, headline, subhead, buttonText, buttonLink }: Props) {
+export function Hero({ scenes, image, headline, subhead, buttonText, buttonLink }: Props) {
   return (
     <section>
       {/* Full width at the photo's own shape, so the sides are never cropped and the height scales with
@@ -16,18 +17,22 @@ export function Hero({ image, headline, subhead, buttonText, buttonLink }: Props
           comes off the top, keeping the characters' feet in. (width/height are only a placeholder shape
           until the photo loads; the browser then uses the photo's real proportions.) */}
       <div className="flex max-h-[800px] items-end overflow-hidden bg-tile">
-        <Image
-          src={image}
-          alt=""
-          width={2400}
-          height={1058}
-          priority
-          sizes="100vw"
-          // Line art shows compression badly: well above the default 75.
-          quality={92}
-          unoptimized={image.endsWith(".svg")}
-          className="block h-auto w-full shrink-0"
-        />
+        {scenes ? (
+          <HeroScenes />
+        ) : (
+          <Image
+            src={image}
+            alt=""
+            width={2400}
+            height={1058}
+            priority
+            sizes="100vw"
+            // Line art shows compression badly: well above the default 75.
+            quality={92}
+            unoptimized={image.endsWith(".svg")}
+            className="block h-auto w-full shrink-0"
+          />
+        )}
       </div>
       <div className="container-page py-10 text-center sm:py-14">
         <h1 className="text-[1.55rem] sm:text-5xl">{headline}</h1>

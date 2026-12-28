@@ -30,6 +30,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={organizationLd()} />
       <Hero
+        scenes={content.heroScenesOn}
         image={content.heroImage ?? DEFAULT_HERO_IMAGE}
         headline={content.heroHeadline}
         subhead={content.heroSubhead}

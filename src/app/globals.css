@@ -146,3 +146,20 @@
 .rich :where(strong, b) {
   color: theme("colors.ink.DEFAULT");
 }
+
+/* Homepage hero (HeroScenes): street → beach → moon → street. Each holds 5s and fades for 1.2s, so
+   18.6s a round. The beach stays solid under the moon until the moon is fully in, so nothing dips. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-beach { animation: hero-beach 18.6s linear infinite; }
+  .hero-moon { animation: hero-moon 18.6s linear infinite; }
+}
+@keyframes hero-beach {
+  0%, 26.882% { opacity: 0; }
+  33.333%, 70% { opacity: 1; }
+  70.01%, 100% { opacity: 0; }
+}
+@keyframes hero-moon {
+  0%, 60.215% { opacity: 0; }
+  66.667%, 93.548% { opacity: 1; }
+  100% { opacity: 0; }
+}

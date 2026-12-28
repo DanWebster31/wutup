@@ -46,7 +46,8 @@ export function HomepageForm({ content, collections }: { content: Content; colle
       </Section>
 
       <Section title="Hero">
-        <ImageField ref={image} name="heroImage" label="Image" current={content.heroImage} maxSize={3200} quality={0.93} hint="Shown full width with nothing on top; the headline and button go under it. Without one, the street-art header (the same as the Fourthwall shop) is shown. Resized before upload." />
+        <Toggle name="heroScenesOn" label="Characters with changing scenes (street, beach, moon)" defaultChecked={content.heroScenesOn} />
+        <ImageField ref={image} name="heroImage" label="Image" current={content.heroImage} maxSize={3200} quality={0.93} hint="Only used when the changing scenes are off. Shown full width with nothing on top; the headline and button go under it. Without one, the street-art header (the same as the Fourthwall shop) is shown. Resized before upload." />
         <Field name="heroHeadline" label="Headline" defaultValue={content.heroHeadline} maxLength={80} required />
         <Field name="heroSubhead" label="Line under it (optional)" defaultValue={content.heroSubhead} maxLength={200} />
         <div className="grid gap-5 sm:grid-cols-2">

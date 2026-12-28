@@ -12,6 +12,7 @@ export const DEFAULT_CONTENT: Omit<SiteContent, "updatedAt"> = {
   announcementOn: false,
   announcementText: "",
   announcementLink: null,
+  heroScenesOn: true,
   heroImage: null,
   heroHeadline: "Silly Swag for Silly Folks",
   heroSubhead: "",

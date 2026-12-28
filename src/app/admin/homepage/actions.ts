@@ -51,6 +51,7 @@ export async function saveHomepage(_: FormState, formData: FormData): Promise<Fo
     announcementOn,
     announcementText,
     announcementLink,
+    heroScenesOn: formData.get("heroScenesOn") === "on",
     heroImage,
     heroHeadline,
     heroSubhead,

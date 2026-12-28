@@ -63,6 +63,8 @@ model SiteContent {
   announcementText String  @default("")
   announcementLink String?
 
+  // The characters with changing scenes behind them (HeroScenes). Off = heroImage, or the street art.
+  heroScenesOn   Boolean @default(true)
   heroImage      String?
   heroHeadline   String  @default("WutUp?")
   heroSubhead    String  @default("")
