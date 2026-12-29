@@ -2,6 +2,7 @@ import { isOwner } from "@/lib/auth";
 import { emailConfigured } from "@/lib/email";
 import { usingDemoProducts } from "@/lib/fourthwall";
 import { requireAdminPage } from "./guard";
+import { RefreshStore } from "./RefreshStore";
 
 export const metadata = { title: { absolute: "Admin · WutUp?" } };
 export const dynamic = "force-dynamic";
@@ -28,6 +29,15 @@ export default async function AdminHome() {
         You&apos;re {isOwner(me) ? "the owner" : "an admin"}. Products, prices and orders live in Fourthwall&apos;s dashboard; the homepage,
         characters, lookbook and email signups are edited here.
       </p>
+
+      <section className="mt-8 rounded-3xl border-2 border-ink/10 p-6">
+        <h2 className="text-2xl">Store</h2>
+        <p className="mt-2 text-ink-soft">
+          Changed photos, prices or products in Fourthwall and the site still shows the old ones? This gets everything again.
+          Right after a change, give Fourthwall a few minutes first.
+        </p>
+        <RefreshStore />
+      </section>
 
       <section className="mt-8 rounded-3xl border-2 border-ink/10 p-6">
         <h2 className="text-2xl">Setup</h2>
