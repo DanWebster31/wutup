@@ -163,3 +163,17 @@
   66.667%, 93.548% { opacity: 1; }
   100% { opacity: 0; }
 }
+
+/* The hero characters' eyelids (HeroBlinks): shut for a moment at the end of each round. Hidden unless
+   motion is allowed. Each character has its own length and delay, so they don't blink together. */
+.hero-lid-upper, .hero-lid-lower { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-lid-upper, .hero-lid-lower { visibility: visible; animation: hero-blink 5s ease-in-out infinite both; }
+  .hero-lid-upper { --open: -450px; }
+  .hero-lid-lower { --open: 250px; }
+}
+@keyframes hero-blink {
+  0%, 94.5% { transform: translateY(var(--open)); }
+  96.5%, 97.5% { transform: translateY(0); }
+  100% { transform: translateY(var(--open)); }
+}
