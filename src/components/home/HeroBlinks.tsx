@@ -1,10 +1,10 @@
 /**
- * Eyelids over `characters.png`: each eye is an upper lid (with the black lash line) and a lower lid
+ * Eyelids over `characters-base.png`: each eye is an upper lid (with the black lash line) and a lower lid
  * that meet for a moment, clipped to the inside of the drawn outline. Between blinks they sit outside
  * the clip, so the artwork shows untouched. The giraffe wears sunglasses, so it has none.
  *
  * The shapes were traced on enlarged crops of the artwork: `at` is the crop's top left corner in the
- * full 2738×1207 picture and `scale` is picture pixels per crop pixel. If characters.png is redrawn,
+ * full 2738×1207 picture and `scale` is picture pixels per crop pixel. If characters-base.png is redrawn,
  * trace these again. Timing: `hero-blink` in globals.css.
  */
 type Eye = {

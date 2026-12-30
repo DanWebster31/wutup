@@ -177,3 +177,15 @@
   96.5%, 97.5% { transform: translateY(0); }
   100% { transform: translateY(var(--open)); }
 }
+
+/* The pug's arm (PugArm): still for most of each round, then three quick waves. The negative delay
+   brings the first wave a couple of seconds after the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wave { animation: hero-wave 8s ease-in-out -3.5s infinite; }
+}
+@keyframes hero-wave {
+  0%, 70% { transform: rotate(0deg); }
+  74%, 82%, 90% { transform: rotate(-13deg); }
+  78%, 86%, 94% { transform: rotate(7deg); }
+  98%, 100% { transform: rotate(0deg); }
+}
